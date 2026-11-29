@@ -4,10 +4,6 @@ Description:
 
 A Unit Pack, which includes new Units and Features based on the Game Helldivers 2. 
 
-This standalone Mod is part of the Commander Survival Kit Project.
-
-
-
 Install instruction:
 
 Early Access (Github Repository)
@@ -28,7 +24,7 @@ Navigate/Open the Mechdivers-main Folder
 
 Now you should see this following Folder:
 
-Mods
+Mods and gamedata 
 
 Copy and paste the Mods Folder here:
 
