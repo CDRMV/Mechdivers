@@ -73,9 +73,6 @@ UnitBlueprint {
     },
     Description = '<LOC ueb0103_desc>Naval Factory',
     Display = {
-        Abilities = {
-            '<LOC ability_upgradable>Upgradeable',
-        },
         AnimationUpgrade = '/units/ueb0103/ueb0103_aupgrade.sca',
         BuildAttachBone = 'Attachpoint01',
         IdleEffects = {

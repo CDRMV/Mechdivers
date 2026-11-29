@@ -46,6 +46,8 @@ UnitBlueprint {
 		'CUSTOMFACTORY',
         'BUILTBYTIER2ENGINEER',
         'BUILTBYTIER2COMMANDER',
+		'BUILTBYTIER3ENGINEER',
+        'BUILTBYTIER3COMMANDER',
         'UEF',
         'STRUCTURE',
         'AIR',
