@@ -24,16 +24,12 @@ UnitBlueprint {
         #'BUILTBYTIER3COMMANDER',
         'UEF',
         'STRUCTURE',
-        'INTELLIGENCE',
         'TECH3',
-        'RADAR',
         'DRAGBUILD',
         'SIZE4',
         'VISIBLETORECON',
         'RECLAIMABLE',
         'SHOWQUEUE',
-        'OVERLAYRADAR',
-        'SORTINTEL',
     },
     CollisionOffsetY = -0.25,
     Defense = {
@@ -46,7 +42,7 @@ UnitBlueprint {
         SubThreatLevel = 0,
         SurfaceThreatLevel = 0,
     },
-    Description = 'Terminid Control System',
+    Description = 'Chemical Control System (CCS)',
     Display = {
         DamageEffects = {
             {
@@ -170,7 +166,7 @@ UnitBlueprint {
     SizeX = 0.6,
     SizeY = 1.25,
     SizeZ = 0.3,
-    StrategicIconName = 'icon_structure1_intel',
+    StrategicIconName = 'icon_structure3_shield',
     StrategicIconSortPriority = 235,
     Wreckage = {
         Blueprint = '/props/DefaultWreckage/DefaultWreckage_prop.bp',

@@ -24,18 +24,15 @@ UnitBlueprint {
         #'BUILTBYTIER3ENGINEER',
         #'BUILTBYTIER2COMMANDER',
         #'BUILTBYTIER3COMMANDER',
+		'SUPPORTPYLON',
         'UEF',
         'STRUCTURE',
-        'INTELLIGENCE',
         'TECH2',
-        'RADAR',
         'DRAGBUILD',
         'SIZE4',
         'VISIBLETORECON',
         'RECLAIMABLE',
         'SHOWQUEUE',
-        'OVERLAYRADAR',
-        'SORTINTEL',
     },
     CollisionOffsetY = -0.25,
     Defense = {
@@ -48,7 +45,7 @@ UnitBlueprint {
         SubThreatLevel = 0,
         SurfaceThreatLevel = 0,
     },
-    Description = 'Broadcast Tower',
+    Description = 'CCS Support Pylon',
     Display = {
         DamageEffects = {
             {
@@ -58,23 +55,11 @@ UnitBlueprint {
                 OffsetZ = 0,
             },
         },
-        IdleEffects = {
-            Land = {
-                Effects = {
-                    {
-                        Bones = {
-                            'Effect',
-                        },
-                        Type = 'Radar01',
-                    },
-                },
-            },
-        },
         Mesh = {
             IconFadeInZoom = 130,
             LODs = {
                 {
-                    LODCutoff = 215,
+                    LODCutoff = 300,
                     ShaderName = 'Unit',
                 },
             },
@@ -98,7 +83,7 @@ UnitBlueprint {
                 Width = 6.4,
             },
         },
-        UniformScale = 3.0,
+        UniformScale = 2.0,
     },
     Economy = {
         BuildCostEnergy = 720,
@@ -106,9 +91,7 @@ UnitBlueprint {
         BuildTime = 80,
         MaintenanceConsumptionPerSecondEnergy = 20,
         RebuildBonusIds = {
-            'ueb3101',
-            'ueb3201',
-            'ueb3104',
+            'uebmd00500b',
         },
     },
     Footprint = {
@@ -137,7 +120,6 @@ UnitBlueprint {
         Icon = 'land',
         SelectionPriority = 5,
         TechLevel = 'RULEUTL_Basic',
-        UnitName = '<LOC ueb3101_name>SA1 - 1000',
         UnitWeight = 1,
     },
     Intel = {
@@ -179,8 +161,65 @@ UnitBlueprint {
     SizeX = 0.6,
     SizeY = 1.25,
     SizeZ = 0.3,
-    StrategicIconName = 'icon_structure1_intel',
+    StrategicIconName = 'icon_structure2_generic',
     StrategicIconSortPriority = 235,
+	Weapon = {
+	        {
+            AboveWaterTargetsOnly = true,
+            BallisticArc = 'RULEUBA_LowArc',
+            CollideFriendly = false,
+            Damage = 0,
+            DamageRadius = 0,
+            DamageType = 'Normal',
+            DisplayName = 'Gauss Cannon',
+            FireTargetLayerCapsTable = {
+                Land = 'Land',
+            },
+            FiringTolerance = 1,
+            Label = 'Dummy',
+            MaxRadius = 0.1,
+            MuzzleSalvoDelay = 0,
+            MuzzleSalvoSize = 1,
+            MuzzleVelocity = 0,
+            ProjectileId = '/mods/Mechdivers/projectiles/Null/Null_proj.bp',
+            ProjectileLifetimeUsesMultiplier = 1.15,
+            ProjectilesPerOnFire = 1,
+            RackBones = {
+                {
+                    MuzzleBones = {
+                        'Turret',
+                    },
+                    RackBone = 'Turret',
+                },
+            },
+            RackFireTogether = false,
+            RackRecoilDistance = 0,
+            RackReloadTimeout = 0,
+            RackSalvoChargeTime = 0,
+            RackSalvoReloadTime = 0,
+            RackSalvoSize = 1,
+            RackSlavedToTurret = false,
+            RangeCategory = 'UWRC_DirectFire',
+            RateOfFire = 0.01,
+            TargetCheckInterval = 0.5,
+            TargetRestrictDisallow = 'UNTARGETABLE',
+            TrackingRadius = 1.15,
+            TurretBoneMuzzle = 'Turret',
+            TurretBonePitch = 'Turret',
+            TurretBoneYaw = 'Turret',
+            TurretDualManipulators = false,
+            TurretPitch = 0,
+            TurretPitchRange = 0,
+            TurretPitchSpeed = 0,
+            TurretYaw = 0,
+			TurretYawRange = 180,
+            TurretYawSpeed = 90,
+            Turreted = true,
+            WeaponCategory = 'Direct Fire',
+            WeaponRepackTimeout = 0,
+            WeaponUnpacks = false,
+        },
+    },
     Wreckage = {
         Blueprint = '/props/DefaultWreckage/DefaultWreckage_prop.bp',
         EnergyMult = 0,

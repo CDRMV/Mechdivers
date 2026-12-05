@@ -9,6 +9,8 @@
 #****************************************************************************
 
 local StructureUnit = import('/lua/defaultunits.lua').StructureUnit
+local modpath = '/mods/Mechdivers/effects/emitters/'
+local GetDistanceBetweenTwoEntities = import("/lua/utilities.lua").GetDistanceBetweenTwoEntities
 
 UEBMD00500 = Class(StructureUnit) {
 
@@ -25,6 +27,7 @@ UEBMD00500 = Class(StructureUnit) {
 		self.Effect04 = nil
 		self.Effect05 = nil
 		self.Effect06 = nil
+		self.CheckforSupportPylonThreadHandle = self:ForkThread(self.CheckforSupportPylonThread)
     end,
 
 	OnScriptBitSet = function(self, bit)
@@ -33,12 +36,12 @@ UEBMD00500 = Class(StructureUnit) {
         if bit == 7 then 
 			self.AnimationManipulator1:SetRate(1)
 			WaitFor(self.AnimationManipulator1)
-			self.Effect01 = CreateAttachedEmitter(self, 'Smoke1', self:GetArmy(), '/effects/emitters/dirty_exhaust_smoke_02_emit.bp' ):SetEmitterParam('LIFETIME', -1)
-			self.Effect02 = CreateAttachedEmitter(self, 'Smoke2', self:GetArmy(), '/effects/emitters/dirty_exhaust_smoke_02_emit.bp' ):SetEmitterParam('LIFETIME', -1)
-			self.Effect03 = CreateAttachedEmitter(self, 'Smoke3', self:GetArmy(), '/effects/emitters/dirty_exhaust_smoke_02_emit.bp' ):SetEmitterParam('LIFETIME', -1)
-			self.Effect04 = CreateAttachedEmitter(self, 'Smoke4', self:GetArmy(), '/effects/emitters/dirty_exhaust_smoke_02_emit.bp' ):SetEmitterParam('LIFETIME', -1)
-			self.Effect05 = CreateAttachedEmitter(self, 'Smoke5', self:GetArmy(), '/effects/emitters/dirty_exhaust_smoke_02_emit.bp' ):SetEmitterParam('LIFETIME', -1)
-			self.Effect06 = CreateAttachedEmitter(self, 'Smoke6', self:GetArmy(), '/effects/emitters/dirty_exhaust_smoke_02_emit.bp' ):SetEmitterParam('LIFETIME', -1)
+			self.Effect01 = CreateAttachedEmitter(self, 'Smoke1', self:GetArmy(), modpath .. 'chemical_smoke_01_emit.bp' ):SetEmitterParam('LIFETIME', -1)
+			self.Effect02 = CreateAttachedEmitter(self, 'Smoke2', self:GetArmy(), modpath .. 'chemical_smoke_01_emit.bp' ):SetEmitterParam('LIFETIME', -1)
+			self.Effect03 = CreateAttachedEmitter(self, 'Smoke3', self:GetArmy(), modpath .. 'chemical_smoke_01_emit.bp' ):SetEmitterParam('LIFETIME', -1)
+			self.Effect04 = CreateAttachedEmitter(self, 'Smoke4', self:GetArmy(), modpath .. 'chemical_smoke_01_emit.bp' ):SetEmitterParam('LIFETIME', -1)
+			self.Effect05 = CreateAttachedEmitter(self, 'Smoke5', self:GetArmy(), modpath .. 'chemical_smoke_01_emit.bp' ):SetEmitterParam('LIFETIME', -1)
+			self.Effect06 = CreateAttachedEmitter(self, 'Smoke6', self:GetArmy(), modpath .. 'chemical_smoke_01_emit.bp' ):SetEmitterParam('LIFETIME', -1)
         end
 		end)
     end,
@@ -56,6 +59,25 @@ UEBMD00500 = Class(StructureUnit) {
 			self.AnimationManipulator1:SetRate(-1)
         end
 		end)
+    end,
+	
+	CheckforSupportPylonThread = function(self)
+			local unitPos = self:GetPosition()
+			while not self:IsDead() do
+			local units = self:GetAIBrain():GetUnitsAroundPoint(categories.SUPPORTPYLON, unitPos, 20, 'Ally')
+            for _,unit in units do
+			if unit:GetFractionComplete() == 1 and not unit:IsDead() then
+			    if GetDistanceBetweenTwoEntities(unit, self) < 12 then
+					unit:GetWeaponByLabel('Dummy'):SetTargetGround(self:GetPosition())
+				   unit:Playunpack()
+				   unit:CreateSail(self)
+				end
+				if GetDistanceBetweenTwoEntities(unit, self) > 14 then
+				end  
+            end
+            end
+			WaitSeconds(0.1)
+			end
     end,
 }
 

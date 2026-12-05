@@ -1,0 +1,12 @@
+BeamBlueprint {
+    Lifetime = 2,
+    TextureName = '/mods/Mechdivers/textures/particles/sail.dds',
+    Thickness = 0.05,
+    StartColor = {x=0,y=0,z=0,w=1}, # R,G,B,A
+    EndColor = {x=0,y=0,z=0,w=1}, # R,G,B,A
+    Length = 8,
+    UShift = 0.0,
+    VShift = -0.05,
+	RecolourByArmyColour = false, 
+	Blendmode = 0.0,
+}
