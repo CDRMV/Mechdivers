@@ -154,6 +154,8 @@ local MyUnitIdTable = {
 	  uebmd00303=true,
 	  uebmd00300b=true,
 	  uebmd00400=true,
+	  uebmd00500=true,
+	  uebmd00500b=true,
 	  
 	  uebmd0100=true,
 	  uebmd0101=true,						
@@ -178,7 +180,8 @@ local MyUnitIdTable = {
  	  cskmdca0300=true, 
 	  cskmdca0300b=true, 
 	  cskmdca0301=true,
-	  cskmdca0301b=true, 	  
+	  cskmdca0301b=true, 
+	  cskmdca0302=true,	  
 	  cskmdca0400=true,  
 
  -- Land		 

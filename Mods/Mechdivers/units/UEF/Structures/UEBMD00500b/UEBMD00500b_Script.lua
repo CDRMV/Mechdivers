@@ -51,6 +51,13 @@ UEBMD00500b = Class(StructureUnit) {
 		end
     end,
 	
+	DeleteSail = function(self, otherunit)	
+		if self.InstalledSail == true then
+		self.InstalledSail = false
+		self.Sail:Destroy()
+		end
+    end,
+	
 }
 
 TypeClass = UEBMD00500b

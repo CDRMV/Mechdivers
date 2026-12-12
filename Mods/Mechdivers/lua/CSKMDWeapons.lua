@@ -1,3 +1,4 @@
+local Weapon = import('/lua/sim/Weapon.lua').Weapon
 local WeaponFile = import('/lua/sim/DefaultWeapons.lua')
 local KamikazeWeapon = WeaponFile.KamikazeWeapon
 local CollisionBeams = import('/lua/defaultcollisionbeams.lua')
@@ -17,6 +18,9 @@ DummyTurretWeapon = Class(DefaultProjectileWeapon) {
 
 AcidWeapon = Class(DefaultProjectileWeapon) {
     FxMuzzleFlash = {},
+}
+
+CCSWeapon = Class(Weapon) { 	
 }
 
 MineExplosion = Class(KamikazeWeapon){

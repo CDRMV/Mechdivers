@@ -121,7 +121,7 @@ UnitBlueprint {
         SubThreatLevel = 0,
         SurfaceThreatLevel = 500,
     },
-    Description = 'Fleet Destroyer',
+    Description = 'Siege Cruiser',
     Display = {
         Abilities = {
             #'<LOC ability_omni>Omni Sensor',

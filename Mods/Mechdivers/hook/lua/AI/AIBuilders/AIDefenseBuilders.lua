@@ -69,35 +69,6 @@ BuilderGroup {
 }
 
 BuilderGroup {
-    BuilderGroupName = 'T2MDDronestationDefenses',
-    BuildersType = 'EngineerBuilder',
-    Builder {
-        BuilderName = 'T2 MDDronestation',
-        PlatoonTemplate = 'EngineerBuilder',
-        Priority = 2000,
-        BuilderConditions = {
-            { UCBC, 'HaveLessThanUnitsWithCategory', { 2, categories.ASSAULTDRONESTATION * categories.TECH2} },
-			{ UCBC, 'HaveGreaterThanUnitsWithCategory', { 1, 'ENERGYPRODUCTION TECH2' }},
-			{ UCBC, 'UnitsLessAtLocation', { 'LocationType', 2, 'ASSAULTDRONESTATION TECH2' }},
-            { IBC, 'BrainNotLowPowerMode', {} },
-        },
-        BuilderType = 'Any',
-        BuilderData = {
-            NumAssistees = 2,
-                NearMarkerType = 'Start Location',
-				MarkerUnitCount = 2,
-            Construction = {
-                BuildClose = false,
-                BuildStructures = {
-                    'T2MDDronestation',
-                },
-                Location = 'LocationType',
-            }
-        }
-    },
-}
-
-BuilderGroup {
     BuilderGroupName = 'T3MDBaseDefenses',
     BuildersType = 'EngineerBuilder',
     Builder {
