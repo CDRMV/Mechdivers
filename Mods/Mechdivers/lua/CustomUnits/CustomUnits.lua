@@ -21,6 +21,7 @@ UnitList = {
 	T3AirFighter = {
 		Aeon = {'CSKMDAA0303', 80},  -- Stingray, Tech 3 Groundattack Fighter
 		UEF = {'CSKMDTA0302', 80},  -- Eagle, Tech 3 Groundattack Fighter
+		Cybran = {'CSKMDCA0302', 80},  -- Strafer, Tech 3 Groundattack Fighter
 	},
 	
 	T4LandExperimental1 = {

@@ -8,6 +8,7 @@ BuilderGroup {
         BuilderConditions = {
             { UCBC, 'HaveLessThanUnitsWithCategory', { 3, categories.TACTICALJAMMER * categories.TECH2}},
 			{ UCBC, 'HaveGreaterThanUnitsWithCategory', { 1, 'ENERGYPRODUCTION TECH2' }},
+			{ UCBC, 'UnitsLessAtLocation', { 'LocationType', 3, 'TACTICALJAMMER TECH2' }},
             { IBC, 'BrainNotLowPowerMode', {} },
         },
         BuilderType = 'Any',
@@ -119,20 +120,20 @@ BuilderGroup {
     BuildersType = 'EngineerBuilder',
     Builder {
         BuilderName = 'T2 MDDronestation',
-        PlatoonTemplate = 'EngineerBuilder',
+        PlatoonTemplate = 'T2EngineerBuilder',
         Priority = 2000,
         BuilderConditions = {
-            { UCBC, 'HaveLessThanUnitsWithCategory', { 2, categories.ASSAULTDRONESTATION * categories.TECH2} },
+            { UCBC, 'HaveLessThanUnitsWithCategory', { 3, categories.ASSAULTDRONESTATION * categories.TECH2} },
 			{ UCBC, 'HaveGreaterThanUnitsWithCategory', { 1, 'ENERGYPRODUCTION TECH2' }},
-			{ UCBC, 'UnitsLessAtLocation', { 'LocationType', 2, 'ASSAULTDRONESTATION TECH2' }},
+			{ UCBC, 'UnitsLessAtLocation', { 'LocationType', 3, 'ASSAULTDRONESTATION TECH2' }},
             { IBC, 'BrainNotLowPowerMode', {} },
         },
         BuilderType = 'Any',
         BuilderData = {
+		     Construction = {
             NumAssistees = 2,
                 NearMarkerType = 'Start Location',
-				MarkerUnitCount = 2,
-            Construction = {
+				MarkerUnitCount = 3,
                 BuildClose = false,
                 BuildStructures = {
                     'T2MDDronestation',

@@ -33,7 +33,7 @@ do
 		{
             'T2MDDronestation',
             --UEF       AEON      CYBRAN    SERAPHIM
-            {false,false,false,false},
+            {false,false,'URBMD0102',false},
         },
 		{
             'T2MDGroundDefense',
@@ -128,7 +128,7 @@ do
 		{
             'Landingpad',
             --UEF       AEON      CYBRAN    SERAPHIM
-            {'UEBMD00100',false,'URBMD00100',false},
+            {'UEBMD00100','UABMD0102','URBMD00100',false},
         },
     }
     for group, data in inserts do

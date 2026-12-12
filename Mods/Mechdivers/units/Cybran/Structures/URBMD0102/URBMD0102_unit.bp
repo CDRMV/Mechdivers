@@ -56,7 +56,7 @@ UnitBlueprint {
         'VISIBLETORECON',
         'RECLAIMABLE',
         'SHOWQUEUE',
-        'SORTDEFENSE',
+        'SORTINTEL',
 		'OVERLAYRADAR',
     },
     CollisionOffsetX = 0,
