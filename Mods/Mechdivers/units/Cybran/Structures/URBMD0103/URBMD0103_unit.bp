@@ -100,7 +100,7 @@ UnitBlueprint {
                 Width = 6.4,
             },
         },
-        UniformScale = 0.03,
+        UniformScale = 1.7,
     },
     Economy = {
         BuildCostEnergy = 2100,
@@ -263,130 +263,6 @@ UnitBlueprint {
         MaxSteerForce = 0,
         MinSpeedPercent = 0,
         MotionType = 'RULEUMT_None',
-        RaisedPlatforms = {
-
-            # Platform 1
-            # TopLeft Offset From Center
-            -1.6,
-
-            # x
-            -2,
-
-            # z
-            0.18,
-
-            # height
-            # TopRight Offset From Center
-            2,
-
-            # x
-            -2,
-
-            # z
-            0.18,
-
-            # height
-            # BottomLeft Offset From Center
-            -1.6,
-
-            # x
-            1.6,
-
-            # z
-            0.18,
-
-            # height
-            # BottomRight Offset From Center
-            2,
-
-            # x
-            1.6,
-
-            # z
-            0.18,
-
-            # height
-            # Platform 2
-            # TopLeft Offset From Center
-            -1.75,
-
-            # x
-            -2,
-
-            # z
-            0,
-
-            # height
-            # TopRight Offset From Center
-            -1.6,
-
-            # x
-            -2,
-
-            # z
-            0.18,
-
-            # height
-            # BottomLeft Offset From Center
-            -1.75,
-
-            # x
-            1.6,
-
-            # z
-            0,
-
-            # height
-            # BottomRight Offset From Center
-            -1.6,
-
-            # x
-            1.6,
-
-            # z
-            0.18,
-
-            # height
-            # Platform 3
-            # TopLeft Offset From Center
-            -2,
-
-            # x
-            1.6,
-
-            # z
-            0.18,
-
-            # height
-            # TopRight Offset From Center
-            2,
-
-            # x
-            1.6,
-
-            # z
-            0.18,
-
-            # height
-            # BottomLeft Offset From Center
-            -2,
-
-            # x
-            1.75,
-
-            # z
-            0,
-
-            # height
-            # BottomRight Offset From Center
-            2,
-
-            # x
-            1.75,
-
-            # z
-            0,
-        },
         RollOffPoints = {
             {
                 UnitSpin = 0,

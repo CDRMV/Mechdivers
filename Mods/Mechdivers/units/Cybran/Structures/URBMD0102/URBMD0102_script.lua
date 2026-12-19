@@ -14,8 +14,6 @@ local CStructureUnit = import('/lua/defaultunits.lua').StructureUnit
 URBMD0102 = Class(CStructureUnit) {    
     OnCreate = function(self)
         CStructureUnit.OnCreate(self)
-		self:HideBone('B01', true)
-		self:HideBone('B02', true)
 		self.OpenAnimManip = CreateAnimator(self)
 		self.Trash:Add(self.OpenAnimManip)
 		self.OpenAnimManip:PlayAnim('/Mods/Mechdivers/units/Cybran/Structures/URBMD0102/URBMD0102_AOpen.sca', false):SetRate(0)

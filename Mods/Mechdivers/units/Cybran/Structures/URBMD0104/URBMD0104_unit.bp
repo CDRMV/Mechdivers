@@ -96,7 +96,7 @@ UnitBlueprint {
                 Width = 12.8,
             },
         },
-        UniformScale = 0.04,
+        UniformScale = 3.0,
     },
     Economy = {
         BuildCostEnergy = 7200,
