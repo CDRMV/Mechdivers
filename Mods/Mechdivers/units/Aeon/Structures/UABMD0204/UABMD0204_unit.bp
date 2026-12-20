@@ -39,7 +39,7 @@ UnitBlueprint {
         'BUILTBYTIER3ENGINEER',
         'AEON',
         'STRUCTURE',
-        'DEFENSE',
+        'STRATEGIC',
         'TECH2',
 		'MONOLITH',
         'DRAGBUILD',
@@ -48,6 +48,7 @@ UnitBlueprint {
 		'DIRECTFIRE',
 		'OVERLAYDIRECTFIRE',
         'RECLAIMABLE',
+		'SORTSTRATEGIC',
     },
     CollisionOffsetY = 0,
     Defense = {
@@ -117,7 +118,7 @@ UnitBlueprint {
         SizeZ = 3,
     },
     General = {
-        Category = 'Defense',
+        Category = 'Strategic',
         Classification = 'RULEUC_Weapon',
         CommandCaps = {
             RULEUCC_Attack = false,

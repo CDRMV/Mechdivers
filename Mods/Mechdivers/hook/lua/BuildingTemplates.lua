@@ -23,7 +23,7 @@ do
 		{
             'T2MDMonolith',
             --UEF       AEON      CYBRAN    SERAPHIM
-            {false,'UABMD0204',false,false},
+            {false,'UABMD0204','URBMD0204',false},
         },
 		{
             'T2MDOvershipComArray',

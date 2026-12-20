@@ -16,18 +16,9 @@ local GetDistanceBetweenTwoEntities = import("/lua/utilities.lua").GetDistanceBe
 UABMD0204 = Class(AStructureUnit) {
 
     Weapons = {
-		Dummy = Class(DummyTurretWeapon) {
-		
-		OnWeaponFired = function(self)
-			ForkThread( function()
-			local animator = CreateAnimator(self.unit)
-            animator:PlayAnim('/Mods/Mechdivers/units/Aeon/CSKMDAL0205/CSKMDAL0205_Claw.sca', false):SetRate(1)
-			WaitFor(animator)
-			animator:Destroy()
-			end)
-		end,
-		},
+		Dummy = Class(DummyTurretWeapon) {},
     },
+	
     OnStopBeingBuilt = function(self,builder,layer)
         AStructureUnit.OnStopBeingBuilt(self,builder,layer)
 			EffectMesh1 = '/mods/Mechdivers/units/Aeon/Structures/UABMD0204/UABMD0204_ForceField_mesh'
