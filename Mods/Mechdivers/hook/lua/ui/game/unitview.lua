@@ -200,7 +200,8 @@ local MyUnitIdTable = {
 	  cskmdcl0205=true, 
 	  cskmdcl0206=true,	
 	  cskmdcl0207=true,	
-	  cskmdcl0208=true,		  
+	  cskmdcl0208=true,	
+	  cskmdcl0209=true,	  
 	  cskmdcl0300=true, 
 	  cskmdcl0301=true, 
 	  cskmdcl0302=true, 
@@ -220,8 +221,8 @@ local MyUnitIdTable = {
 	  cskmdcl0316=true,
 	  cskmdcl0317=true, 	
 	  cskmdcl0318=true, 	
-	  cskmdcl0319=true, 
-	  cskmdcl0320=true, 	  
+	  cskmdcl0319=true,
+	  cskmdcl0320=true, 		  
 
 -- Structures 
       -- Mines --

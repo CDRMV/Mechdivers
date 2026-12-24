@@ -18,7 +18,12 @@ do
 		{
             'T2MDTacticalJammer',
             --UEF       AEON      CYBRAN    SERAPHIM
-            {'UEBMD00205','UABMD0203','URBMD0101',false},
+            {false,'UABMD0203','URBMD0101',false},
+        },
+		{
+            'T2MDRadarJammer',
+            --UEF       AEON      CYBRAN    SERAPHIM
+            {'UEBMD00205',false,'URBMD0205',false},
         },
 		{
             'T2MDMonolith',

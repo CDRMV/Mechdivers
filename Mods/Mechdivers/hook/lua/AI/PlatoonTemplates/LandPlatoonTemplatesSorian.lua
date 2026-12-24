@@ -233,6 +233,15 @@ PlatoonTemplate {
 }
 
 PlatoonTemplate {
+    Name = 'T2HoundCyborg',
+    FactionSquads = {
+        Cybran = {
+            { 'CSKMDCL0209', 1, 1, 'attack', 'None' }
+        },
+    }
+}
+
+PlatoonTemplate {
     Name = 'T2ScoutStrider',
     FactionSquads = {
         Cybran = {

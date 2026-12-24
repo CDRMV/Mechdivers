@@ -30,6 +30,7 @@ UnitBlueprint {
         'TECH2',
         'RADAR',
         'DRAGBUILD',
+		'RADARJAMMER',
         'SIZE4',
         'VISIBLETORECON',
         'RECLAIMABLE',
@@ -47,7 +48,7 @@ UnitBlueprint {
         SubThreatLevel = 0,
         SurfaceThreatLevel = 0,
     },
-    Description = 'Broadcast Tower (Tactical Jammer)',
+    Description = 'Broadcast Tower (Radar Jammer)',
     Display = {
         Abilities = {
             '<LOC ability_jamming>Jamming',

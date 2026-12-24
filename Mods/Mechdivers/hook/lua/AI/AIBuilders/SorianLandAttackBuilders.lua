@@ -105,89 +105,7 @@ BuilderGroup {
         },
         BuilderType = 'Land',
     },
-}	
-BuilderGroup {
-    BuilderGroupName = 'T2AdvancedHeavyFactoryBuilders',
-    BuildersType = 'FactoryBuilder',
-    Builder {
-        BuilderName = 'T2 Devastator - Tech 2',
-        PlatoonTemplate = 'T2Devastator',
-        Priority = 1500,
-        BuilderType = 'Land',
-        BuilderConditions = {
-            { IBC, 'BrainNotLowPowerMode', {} },
-			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.ADVANCEDINFANTRY } },
-            --{ EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
-        },
-    },
-	Builder {
-        BuilderName = 'T2 Devastator Heavy - Tech 2',
-        PlatoonTemplate = 'T2DevastatorHeavy',
-        Priority = 1500,
-        BuilderType = 'Land',
-        BuilderConditions = {
-            { IBC, 'BrainNotLowPowerMode', {} },
-			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.ADVANCEDINFANTRY2 } },
-           -- { EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
-        },
-    },
-	Builder {
-        BuilderName = 'T2 Devastator Missile - Tech 2',
-        PlatoonTemplate = 'T2DevastatorMissile',
-        Priority = 1500,
-        BuilderType = 'Land',
-        BuilderConditions = {
-            { IBC, 'BrainNotLowPowerMode', {} },
-			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.ADVANCEDINFANTRY3 } },
-           -- { EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
-        },
-    },
-	Builder {
-        BuilderName = 'T2 Devastator Shotgun- Tech 2',
-        PlatoonTemplate = 'T2DevastatorShotgun',
-        Priority = 1500,
-        BuilderType = 'Land',
-        BuilderConditions = {
-            { IBC, 'BrainNotLowPowerMode', {} },
-			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.ADVANCEDINFANTRY4 } },
-           -- { EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
-        },
-    },
-	Builder {
-        BuilderName = 'T2 DevastatorJetpack - Tech 2',
-        PlatoonTemplate = 'T2DevastatorJetPack',
-        Priority = 1500,
-        BuilderType = 'Land',
-        BuilderConditions = {
-            { IBC, 'BrainNotLowPowerMode', {} },
-			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.ADVANCEDINFANTRY5 } },
-            --{ EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
-        },
-    },
-	Builder {
-        BuilderName = 'T2 Berserker - Tech 2',
-        PlatoonTemplate = 'T2Berserker',
-        Priority = 1500,
-        BuilderType = 'Land',
-        BuilderConditions = {
-            { IBC, 'BrainNotLowPowerMode', {} },
-			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.ADVANCEDINFANTRY6 } },
-           -- { EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
-        },
-    },
-	Builder {
-        BuilderName = 'T2 ScoutStrider - Tech 2',
-        PlatoonTemplate = 'T2ScoutStrider',
-        Priority = 1500,
-        BuilderType = 'Land',
-        BuilderConditions = {
-            { IBC, 'BrainNotLowPowerMode', {} },
-			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.SCOUTSTRIDER } },
-           -- { EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
-        },
-    },
 }
-
 BuilderGroup {
     BuilderGroupName = 'T1VehicleFactoryBuilders',	
 	BuildersType = 'FactoryBuilder',
@@ -327,6 +245,99 @@ BuilderGroup {
             --{ EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
         },
     },
+	Builder {
+        BuilderName = 'T2 HoundCyborg - Tech 2',
+        PlatoonTemplate = 'T2HoundCyborg',
+        Priority = 1500,
+        BuilderType = 'Land',
+        BuilderConditions = {
+            { IBC, 'BrainNotLowPowerMode', {} },
+			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.CYBORG3 } },
+            --{ EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
+        },
+    },
+}	
+
+BuilderGroup {
+    BuilderGroupName = 'T2AdvancedHeavyFactoryBuilders',
+    BuildersType = 'FactoryBuilder',
+    Builder {
+        BuilderName = 'T2 Devastator - Tech 2',
+        PlatoonTemplate = 'T2Devastator',
+        Priority = 1500,
+        BuilderType = 'Land',
+        BuilderConditions = {
+            { IBC, 'BrainNotLowPowerMode', {} },
+			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.ADVANCEDINFANTRY } },
+            --{ EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
+        },
+    },
+	Builder {
+        BuilderName = 'T2 Devastator Heavy - Tech 2',
+        PlatoonTemplate = 'T2DevastatorHeavy',
+        Priority = 1500,
+        BuilderType = 'Land',
+        BuilderConditions = {
+            { IBC, 'BrainNotLowPowerMode', {} },
+			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.ADVANCEDINFANTRY2 } },
+           -- { EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
+        },
+    },
+	Builder {
+        BuilderName = 'T2 Devastator Missile - Tech 2',
+        PlatoonTemplate = 'T2DevastatorMissile',
+        Priority = 1500,
+        BuilderType = 'Land',
+        BuilderConditions = {
+            { IBC, 'BrainNotLowPowerMode', {} },
+			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.ADVANCEDINFANTRY3 } },
+           -- { EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
+        },
+    },
+	Builder {
+        BuilderName = 'T2 Devastator Shotgun- Tech 2',
+        PlatoonTemplate = 'T2DevastatorShotgun',
+        Priority = 1500,
+        BuilderType = 'Land',
+        BuilderConditions = {
+            { IBC, 'BrainNotLowPowerMode', {} },
+			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.ADVANCEDINFANTRY4 } },
+           -- { EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
+        },
+    },
+	Builder {
+        BuilderName = 'T2 DevastatorJetpack - Tech 2',
+        PlatoonTemplate = 'T2DevastatorJetPack',
+        Priority = 1500,
+        BuilderType = 'Land',
+        BuilderConditions = {
+            { IBC, 'BrainNotLowPowerMode', {} },
+			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.ADVANCEDINFANTRY5 } },
+            --{ EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
+        },
+    },
+	Builder {
+        BuilderName = 'T2 Berserker - Tech 2',
+        PlatoonTemplate = 'T2Berserker',
+        Priority = 1500,
+        BuilderType = 'Land',
+        BuilderConditions = {
+            { IBC, 'BrainNotLowPowerMode', {} },
+			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.ADVANCEDINFANTRY6 } },
+           -- { EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
+        },
+    },
+	Builder {
+        BuilderName = 'T2 ScoutStrider - Tech 2',
+        PlatoonTemplate = 'T2ScoutStrider',
+        Priority = 1500,
+        BuilderType = 'Land',
+        BuilderConditions = {
+            { IBC, 'BrainNotLowPowerMode', {} },
+			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.SCOUTSTRIDER } },
+           -- { EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
+        },
+    },
 }	
 	
 BuilderGroup {
@@ -340,28 +351,6 @@ BuilderGroup {
         BuilderConditions = {
             { IBC, 'BrainNotLowPowerMode', {} },
 			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.ADVANCEDSCOUTSTRIDER } },
-           -- { EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
-        },
-    },
-	Builder {
-        BuilderName = 'T2 AssaultCyborg - Tech 2',
-        PlatoonTemplate = 'T2AssaultCyborg',
-        Priority = 1500,
-        BuilderType = 'Land',
-        BuilderConditions = {
-            { IBC, 'BrainNotLowPowerMode', {} },
-			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.CYBORG } },
-            --{ EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
-        },
-    },
-	Builder {
-        BuilderName = 'T2 ShotgunCyborg - Tech 2',
-        PlatoonTemplate = 'T2ShotgunCyborg',
-        Priority = 1500,
-        BuilderType = 'Land',
-        BuilderConditions = {
-            { IBC, 'BrainNotLowPowerMode', {} },
-			{ UCBC, 'HaveLessThanUnitsWithCategory', { 20, categories.MOBILE * categories.CYBORG2 } },
            -- { EBC, 'GreaterThanEconEfficiencyOverTime', { 0.7, 1.05 }},
         },
     },

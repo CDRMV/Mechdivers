@@ -162,6 +162,19 @@ UnitBlueprint {
             },
         },
         MovementEffects = {
+		    Air = {
+                Effects = {
+                    {
+                        Bones = {
+                    'Jet_Front_Exhaust1',
+                    'Jet_Front_Exhaust2',
+					'Jet_Back_Exhaust1',
+                    'Jet_Back_Exhaust2',
+                        },
+                        Type = 'AirMoveExhaust01',
+                    },
+                },
+            },
             BeamExhaust = {
                 Bones = {
                     'Jet_Front_Exhaust1',
@@ -171,7 +184,7 @@ UnitBlueprint {
                 },
                 Cruise = true,
                 Idle = true,
-                Landed = true,
+                Landed = false,
             },
         },
         PlaceholderMeshName = 'UXB0000',

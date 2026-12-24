@@ -36,7 +36,7 @@ UnitBlueprint {
         'CYBRAN',
         'STRUCTURE',
         'TECH2',
-		'TACTICALJAMMER',
+		'RADARJAMMER',
         'DRAGBUILD',
         'SIZE4',
         'VISIBLETORECON',
@@ -54,7 +54,7 @@ UnitBlueprint {
         SubThreatLevel = 0,
         SurfaceThreatLevel = 0,
     },
-    Description = 'Broadcast Tower (Tactical Jammer)',
+    Description = 'Broadcast Tower (Radar Jammer)',
     Display = {
         Abilities = {
             '<LOC ability_jamming>Jamming',
@@ -186,8 +186,8 @@ UnitBlueprint {
         SkirtSizeZ = 2,
         TurnRate = 0,
     },
-    SelectionSizeX = 0.7,
-    SelectionSizeZ = 0.7,
+    SelectionSizeX = 1.0,
+    SelectionSizeZ = 1.0,
     SelectionThickness = 0.55,
     SizeX = 0.5,
     SizeY = 1.8,

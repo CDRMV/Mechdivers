@@ -28,6 +28,35 @@ BuilderGroup {
 }
 
 BuilderGroup {
+    BuilderGroupName = 'T2MDRadarJammer',
+    BuildersType = 'EngineerBuilder',
+    Builder {
+        BuilderName = 'T2 MDTacticalJammer',
+        PlatoonTemplate = 'T2EngineerBuilder',
+        Priority = 1500,
+        BuilderConditions = {
+            { UCBC, 'HaveLessThanUnitsWithCategory', { 3, categories.RADARJAMMER * categories.TECH2}},
+			{ UCBC, 'HaveGreaterThanUnitsWithCategory', { 1, 'ENERGYPRODUCTION TECH2' }},
+			{ UCBC, 'UnitsLessAtLocation', { 'LocationType', 3, 'RADARJAMMER TECH2' }},
+            { IBC, 'BrainNotLowPowerMode', {} },
+        },
+        BuilderType = 'Any',
+        BuilderData = {
+            Construction = {
+                BuildClose = false,
+				NumAssistees = 2,
+                NearMarkerType = 'Start Location',
+                MarkerUnitCount = 3,
+                BuildStructures = {
+                    'T2MDRadarJammer',
+                },
+                Location = 'LocationType',
+            }
+        }
+    },
+}
+
+BuilderGroup {
     BuilderGroupName = 'T2MDDetectorTower',
     BuildersType = 'EngineerBuilder',
     Builder {

@@ -224,7 +224,7 @@ UnitBlueprint {
         FactionName = 'UEF',
         Icon = 'air',
         TechLevel = 'RULEUTL_Secret',
-        UnitName = 'Phobos',
+        UnitName = 'Buzzard',
         UnitWeight = 1,
     },
     Intel = {
