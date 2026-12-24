@@ -31,7 +31,7 @@ BuilderGroup {
     BuilderGroupName = 'T2MDRadarJammer',
     BuildersType = 'EngineerBuilder',
     Builder {
-        BuilderName = 'T2 MDTacticalJammer',
+        BuilderName = 'T2 MDRadarJammer',
         PlatoonTemplate = 'T2EngineerBuilder',
         Priority = 1500,
         BuilderConditions = {
