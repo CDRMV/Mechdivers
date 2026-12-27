@@ -24,6 +24,10 @@ local CreateDeathExplosion = explosion.CreateDefaultHitExplosionAtBone
 local TIFHighBallisticMortarWeapon = import('/lua/terranweapons.lua').TIFHighBallisticMortarWeapon
 
 UEBMD0107 = Class(TStructureUnit) {
+
+    Weapons = {
+        MainGun = Class(TDFGaussCannonWeapon) {}
+    },
 	
 	OnCreate = function(self)
 		self:HideBone( 'Pod', true )
@@ -47,6 +51,7 @@ UEBMD0107 = Class(TStructureUnit) {
         self.ClapDummy:SetVizToAllies('Intel')
         self.ClapDummy:SetVizToNeutrals('Intel')
         self.ClapDummy:SetVizToEnemies('Intel')
+		self:RemoveCommandCap('RULEUCC_Transport')
 			self.Rotate = CreateRotator(self, 'Turret', 'y', nil, 0, 0, 0)
 			self.RotateValue = 0
 		local army = self:GetArmy()
@@ -61,6 +66,11 @@ UEBMD0107 = Class(TStructureUnit) {
             self.AnimationManipulator3 = CreateAnimator(self)
             self.Trash:Add(self.AnimationManipulator3)
         end
+		if not self.Ramp then
+            self.Ramp = CreateAnimator(self)
+            self.Trash:Add(self.Ramp)
+        end
+        self.Ramp:PlayAnim(self:GetBlueprint().Display.Ramp, false):SetRate(0)
         self.AnimationManipulator3:PlayAnim(self:GetBlueprint().Display.AnimationUnpack2, false):SetRate(-2)	
         self.AnimationManipulator:PlayAnim(self:GetBlueprint().Display.AnimationArrival, false):SetRate(2)	
 		self.ArmSlider1 = CreateSlider(self, 'Pod')
@@ -127,11 +137,24 @@ UEBMD0107 = Class(TStructureUnit) {
 		self.ClapDummy:AttachBoneTo( -2, self.Clap, -2 )
 		WaitFor(self.AnimationManipulator2)
         self.AnimationManipulator3:PlayAnim(self:GetBlueprint().Display.AnimationUnpack2, false):SetRate(2)	
+		WaitFor(self.AnimationManipulator3)
 		SetIgnoreArmyUnitCap(self:GetArmy(), true)
 		self.Blocker = CreateUnitHPR('UEBMD0001', self:GetArmy(), position.x+1, position.y, position.z, 0, 0, 0)
 		self.Blocker2 = CreateUnitHPR('UEBMD0001', self:GetArmy(), position.x-1, position.y, position.z, 0, 0, 0)
+		self.Beacon = CreateUnitHPR('UEB5102', self:GetArmy(), position[1], position[2], position[3], 0, 0, 0)
 		SetIgnoreArmyUnitCap(self:GetArmy(), false)
 		self:SetCollisionShape('Box', 0, 0, 0, 1, 0.6, 0.1)
+		BotMesh = '/mods/Mechdivers/Decorations/T1Bot_mesh'
+		self.Bot = import('/lua/sim/Entity.lua').Entity()
+        self.Bot:AttachBoneTo( -1, self, 'AttachPoint' )
+        self.Bot:SetMesh(BotMesh)
+        self.Bot:SetDrawScale(0.0625)
+        self.Bot:SetVizToAllies('Never')
+        self.Bot:SetVizToNeutrals('Never')
+        self.Bot:SetVizToEnemies('Never')	
+		self:AddToggleCap('RULEUTC_ProductionToggle')
+		self:SetScriptBit('RULEUTC_ProductionToggle', true)
+		self:AddToggleCap('RULEUTC_IntelToggle')
 		end
 		)
     end,
@@ -350,7 +373,37 @@ UEBMD0107 = Class(TStructureUnit) {
 		SetIgnoreArmyUnitCap(self:GetArmy(), false)
 		self:SetCollisionShape('Box', 0, 0, 0, 1, 0.6, 0.1)
 		end
-        end
+		elseif bit == 4 then
+		self.load = false
+		local units = self:GetCargo()
+		local position = self:GetPosition()
+		self.Bot:SetVizToAllies('Never')
+		self.Bot:SetVizToNeutrals('Never')
+		self.Bot:SetVizToEnemies('Never')
+        for _, unit in units do
+			Warp(unit, {position[1] + math.random(-1,1), GetTerrainHeight(position[1], position[3]), position[3] + math.random(-1,1)}, self:GetOrientation())
+			unit:ShowBone(0, true)
+			unit:SetDoNotTarget(false)
+			unit:SetUnSelectable(false)
+			unit:SetWeaponEnabledByLabel('ArmCannonTurret', true)
+			unit:SetCollisionShape('Box', 0, 0,0, 0.45, 0.55, 0.35)
+			unit:DetachFrom(true)
+			unit:AddCommandCap('RULEUCC_Attack')
+			unit:AddCommandCap('RULEUCC_RetaliateToggle')
+			unit:AddCommandCap('RULEUCC_Stop')
+			if self.WallUpgrade == true then
+			self:SetWeaponEnabledByLabel('WallMG', false)
+			elseif self.WallUpgrade == false then
+			self:SetWeaponEnabledByLabel('MG', false)
+			end
+			self:RemoveCommandCap('RULEUCC_Attack')
+			self:RemoveCommandCap('RULEUCC_RetaliateToggle')
+			self:RemoveCommandCap('RULEUCC_Stop')
+        end	
+		self.Ramp:PlayAnim(self:GetBlueprint().Display.Ramp, false):SetRate(-2)	
+		elseif bit == 3 then
+		self.Beacon:HideBone(0, true)
+		end
     end,
 
     OnScriptBitClear = function(self, bit)
@@ -461,6 +514,43 @@ UEBMD0107 = Class(TStructureUnit) {
 		SetIgnoreArmyUnitCap(self:GetArmy(), false)
 		self:SetCollisionShape('Box', 0, 0, 0, 1, 0.6, 0.1)
 		end
+		elseif bit == 4 then
+				LOG('Test')
+		self.load = true
+		local position = self.Beacon:GetPosition()
+			local units = self.Beacon:GetAIBrain():GetUnitsAroundPoint(categories.MOBILE + categories.LAND + categories.TECH1, position, 10, 'Ally')
+			local number = 0
+			self.Ramp:PlayAnim(self:GetBlueprint().Display.Ramp, false):SetRate(2)	
+        for _,unit in units do
+			if unit:IsUnitState('WaitForFerry') and unit:GetBlueprint().General.UnitName == '<LOC uel0106_name>Mech Marine' then
+			if number < 1 then
+			unit:AttachBoneTo(-2, self, 'AttachPoint')
+			unit:SetDoNotTarget(true)
+			unit:SetWeaponEnabledByLabel('ArmCannonTurret', false)
+			unit:SetUnSelectable(true)
+			unit:HideBone(0, true)
+			unit:SetCollisionShape('Box', 0, 0, 0, 0, 0, 0)
+			unit:RemoveCommandCap('RULEUCC_Attack')
+			unit:RemoveCommandCap('RULEUCC_RetaliateToggle')
+			unit:RemoveCommandCap('RULEUCC_Stop')
+			IssueClearCommands({unit})
+			self.Bot:SetVizToAllies('Intel')
+			self.Bot:SetVizToNeutrals('Intel')
+			self.Bot:SetVizToEnemies('Intel')
+			if self.WallUpgrade == true then
+			self:SetWeaponEnabledByLabel('WallMG', true)
+			elseif self.WallUpgrade == false then
+			self:SetWeaponEnabledByLabel('MG', true)
+			end
+			self:AddCommandCap('RULEUCC_Attack')
+			self:AddCommandCap('RULEUCC_RetaliateToggle')
+			self:AddCommandCap('RULEUCC_Stop')
+			number = number + 1
+			else
+			end
+			else
+            end
+		end	
 		elseif bit == 7 then 
 		self.Blocker:Destroy()
 		self.Blocker2:Destroy()
@@ -567,6 +657,8 @@ UEBMD0107 = Class(TStructureUnit) {
 		SetIgnoreArmyUnitCap(self:GetArmy(), false)
 		self:SetCollisionShape('Box', 0, 0, 0, 1, 0.6, 0.1)
 		end
+		elseif bit == 3 then
+		self.Beacon:ShowBone(0, true)
         end
     end,
 	
@@ -575,41 +667,69 @@ UEBMD0107 = Class(TStructureUnit) {
 		self.Blocker:Destroy()
 		self.Blocker2:Destroy()
 	end
-	TStructureUnit.OnKilled(self, instigator, type, overkillRatio)	
-	end,
 	
-	OnReclaimed = function(self, reclaimer)
-	if self.ClapDummy then
-		self.ClapDummy:Destroy()
-	end
-	
-	if self.Blocker and self.Blocker2 then
-		self.Blocker:Destroy()
-		self.Blocker2:Destroy()
-	end
-    end,
-	
-	DeathThread = function( self, overkillRatio , instigator)  
-		
-		if self.ClapDummy then
+			if self.ClapDummy then
 		self.ClapDummy:Destroy()
 		end
 		
-        self:DestroyAllDamageEffects()
-		local army = self:GetArmy()
-
-		if self.PlayDestructionEffects then
-            self:CreateDestructionEffects(overkillRatio)
-        end
-
-        if self.ShowUnitDestructionDebris and overkillRatio then
-            self:CreateUnitDestructionDebris(true, true, overkillRatio > 2)
-        end
+		if self.Beacon then
+		self.Beacon:Destroy()
+		end
 		
-		self:CreateWreckage(overkillRatio or self.overkillRatio)
-
-        self:PlayUnitSound('Destroyed')
-        self:Destroy()
+		if self.load == false then
+		
+		else
+		if self.Bot then
+		self.Bot:Destroy()
+		local RandomNumber = math.random(1, 2)
+		if RandomNumber == 2 then
+		SetIgnoreArmyUnitCap(self:GetArmy(), true)
+		local position = self:GetPosition()
+		local Bot = CreateUnitHPR('UEL0106', self:GetArmy(), position[1], position[2], position[3], 0, 0, 0)
+		SetIgnoreArmyUnitCap(self:GetArmy(), false)
+		end
+		else
+		
+		end
+		end
+	TStructureUnit.OnKilled(self, instigator, type, overkillRatio)	
+	end,
+	
+	
+	OnReclaimed = function(self, reclaimer)
+		if self.ClapDummy then
+		self.ClapDummy:Destroy()
+		end
+	
+		if self.Beacon then
+		self.Beacon:Destroy()
+		end
+		
+		if self.Blocker and self.Blocker2 then
+		self.Blocker:Destroy()
+		self.Blocker2:Destroy()
+		end
+		
+		local units = self:GetCargo()
+		if units[1] == nil then
+		
+		else
+		if self.Bot then
+			self.Bot:Destroy()
+			units[1]:ShowBone(0, true)
+			units[1]:SetDoNotTarget(false)
+			units[1]:SetUnSelectable(false)
+			units[1]:SetWeaponEnabledByLabel('ArmCannonTurret', true)
+			units[1]:SetCollisionShape('Box', 0, 0,0, 0.45, 0.55, 0.35)
+			units[1]:DetachFrom(true)
+			units[1]:AddCommandCap('RULEUCC_Attack')
+			units[1]:AddCommandCap('RULEUCC_RetaliateToggle')
+			units[1]:AddCommandCap('RULEUCC_Stop')
+		else
+		
+		end
+		
+		end
     end,
 }
 

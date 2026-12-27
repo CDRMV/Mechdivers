@@ -166,13 +166,15 @@ local MyUnitIdTable = {
 	  uebmd0103=true,
 	  uebmd0104=true,						
 	  uebmd0105=true,	
-	  uebmd0106=true,	  
+	  uebmd0106=true,
+	  uebmd0107=true,
 	  uebmd0108=true,
 	  uebmd0109=true,
 	  uebmd0110=true,
 	  uebmd0111=true,
 	  uebmd0112=true,
 	  uebmd0113=true,
+	  uebmd0114=true,
 	  
 -- Cybran
 
