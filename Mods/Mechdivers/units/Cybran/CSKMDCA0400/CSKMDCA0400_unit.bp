@@ -94,7 +94,7 @@ UnitBlueprint {
 		'TECH3',
         'CYBRAN',
         'MOBILE',
-		'FLEETDESTROYER',
+		'SIEGECRUISER',
         'AIR',
 		'ORBITAL',
 		'AIRSTAGINGPLATFORM',
@@ -142,10 +142,10 @@ UnitBlueprint {
         UniformScale = 1.6,
     },
     Economy = {
-        BuildCostEnergy = 105000,
-        BuildCostMass = 1500,
+        BuildCostEnergy = 350000,
+        BuildCostMass = 28000,
+        BuildTime = 21000,
 		BuildRate = 180,
-        BuildTime = 7500,
 		BuildableCategory = {
             'PREDATORDRONE',
         },

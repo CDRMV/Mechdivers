@@ -31,6 +31,10 @@ local MyUnitIdTable = {
  	  cskmdal0306=true,
 	  
 -- Structures
+
+	  -- Beacons --
+	  uabmdsp01 = true,	  
+
 	  uabmd0100=true, 
 	  uabmd0101=true,	
 	  uabmd0102=true, 
@@ -41,8 +45,9 @@ local MyUnitIdTable = {
 	  uabmd0204=true,	
 	  uabmd0205=true,	
 	  uabmd0206=true,
+	  uabmd0300=true,
 	  uabmd0303=true,	
-	  uabmd0400=true,	 	
+	  uabmd0400=true, 	
   
  
  -- UEF
@@ -131,6 +136,9 @@ local MyUnitIdTable = {
 		  
 -- Structures
 
+	  -- Beacons --
+	  uebmdsp01 = true,	  
+
 	  -- Bunkers --
 	  uemdc1000=true,
 	  uemdc1000b=true,
@@ -153,6 +161,7 @@ local MyUnitIdTable = {
 	  uebmd00302=true,
 	  uebmd00303=true,
 	  uebmd00300b=true,
+	  uebmd00304=true,
 	  uebmd00400=true,
 	  uebmd00500=true,
 	  uebmd00500b=true,
@@ -228,6 +237,9 @@ local MyUnitIdTable = {
 	  cskmdcl0320=true, 		  
 
 -- Structures 
+	  -- Beacons --
+	  urbmdsp01 = true,	  
+
       -- Mines --
 	  urbmd001=true,
 	  
@@ -255,6 +267,7 @@ local MyUnitIdTable = {
 	  urbmd0304=true,
 	  urbmd0305=true,
 	  urbmd0306=true,
+	  urbmd0307=true,
 
  -- Seraphim
  

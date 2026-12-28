@@ -131,10 +131,10 @@ UnitBlueprint {
         UniformScale = 0.55,
     },
     Economy = {
-        BuildCostEnergy = 105000,
-        BuildCostMass = 1500,
+        BuildCostEnergy = 350000,
+        BuildCostMass = 28000,
+        BuildTime = 21000,
 		BuildRate = 5,
-        BuildTime = 7500,
     },
 	Enhancements = {
         Slots = {

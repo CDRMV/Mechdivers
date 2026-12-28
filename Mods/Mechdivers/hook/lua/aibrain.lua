@@ -23,8 +23,10 @@ end,
 		self:ForkThread(self.DeimosAmmuntionEnhancementManageStep1)
 		self:ForkThread(self.DeimosAmmuntionStorageStep1)
 		self:ForkThread(self.DeimosArtilleryStep1)
-		self:ForkThread(self.SpawnSpaceship)
-		self:ForkThread(self.CheckModuularMechStep1)		
+		--self:ForkThread(self.SpawnSpaceship)
+		self:ForkThread(self.CheckModuularMechStep1)
+		self:ForkThread(self.CheckOrbitalCommandStep1)		
+		self:ForkThread(self.CheckSpaceshipStep1)	
     end,
 	
 	OnCreateAI = function(self, planName)
@@ -41,6 +43,8 @@ end,
 		self:ForkThread(self.DeimosAmmuntionStorageStep1)
 		self:ForkThread(self.DeimosArtilleryStep1)
 		self:ForkThread(self.CheckModuularMechStep1)
+		self:ForkThread(self.CheckOrbitalCommandStep1)	
+		self:ForkThread(self.CheckSpaceshipStep1)	
     end,
 	
 	SpawnSpaceship = function(self)
@@ -89,6 +93,102 @@ end,
 		]]--		
     end,
 	
+	CheckOrbitalCommandStep1 = function(self)
+	        while true do
+			local labs = self:GetListOfUnits(categories.ORBITALCOMMAND, true)
+			if table.getn(labs) >= 1 then
+				AddBuildRestriction(self:GetArmyIndex(), categories.ORBITALCOMMAND)
+				self:ForkThread(self.CheckOrbitalCommandStep2)
+				break
+			end
+			WaitSeconds(0.01)
+			end
+    end,
+	
+	CheckOrbitalCommandStep2 = function(self)
+	        while true do
+			local labs = self:GetListOfUnits(categories.ORBITALCOMMAND, true)
+			if table.getn(labs) < 1  then
+				RemoveBuildRestriction(self:GetArmyIndex(), categories.ORBITALCOMMAND)
+				self:ForkThread(self.CheckOrbitalCommandStep1)
+				break
+			end
+			WaitSeconds(0.01)
+			end
+    end,
+	
+	CheckSpaceshipStep1 = function(self)
+			local factionIndex = self:GetFactionIndex()
+			local labs = nil
+			local restcat = nil
+	        while true do
+			if factionIndex == 1 then  
+			labs = self:GetListOfUnits(categories.SUPERDESTROYER, true)
+			restcat = categories.SUPERDESTROYER
+			if table.getn(labs) >= 1 then
+				AddBuildRestriction(self:GetArmyIndex(), restcat)
+				self:ForkThread(self.CheckSpaceshipStep2)
+				break
+			end
+			end
+			if factionIndex == 2 then  
+			labs = self:GetListOfUnits(categories.OVERSHIP, true)
+			restcat = categories.OVERSHIP
+			if table.getn(labs) >= 1 then
+				AddBuildRestriction(self:GetArmyIndex(), restcat)
+				self:ForkThread(self.CheckSpaceshipStep2)
+				break
+			end
+			end
+			if factionIndex == 3 then  
+			labs = self:GetListOfUnits(categories.SIEGECRUISER, true)
+			restcat = categories.SIEGECRUISER
+			if table.getn(labs) >= 1 then
+				AddBuildRestriction(self:GetArmyIndex(), restcat)
+				self:ForkThread(self.CheckSpaceshipStep2)
+				break
+			end
+			end
+			WaitSeconds(0.01)
+			end
+    end,
+	
+	CheckSpaceshipStep2 = function(self)
+			local factionIndex = self:GetFactionIndex()
+			local labs = nil
+			local restcat = nil
+	        while true do
+			if factionIndex == 1 then  
+			labs = self:GetListOfUnits(categories.SUPERDESTROYER, true)
+			restcat = categories.SUPERDESTROYER
+			if table.getn(labs) < 1 then
+				RemoveBuildRestriction(self:GetArmyIndex(), restcat)
+				self:ForkThread(self.CheckSpaceshipStep1)
+				break
+			end
+			end
+			if factionIndex == 2 then  
+			labs = self:GetListOfUnits(categories.OVERSHIP, true)
+			restcat = categories.OVERSHIP
+			if table.getn(labs) < 1 then
+				RemoveBuildRestriction(self:GetArmyIndex(), restcat)
+				self:ForkThread(self.CheckSpaceshipStep1)
+				break
+			end
+			end
+			if factionIndex == 3 then  
+			labs = self:GetListOfUnits(categories.SIEGECRUISER, true)
+			restcat = categories.SIEGECRUISER
+			if table.getn(labs) < 1 then
+				RemoveBuildRestriction(self:GetArmyIndex(), restcat)
+				self:ForkThread(self.CheckSpaceshipStep1)
+				break
+			end
+			end
+			WaitSeconds(0.01)
+			end
+    end,
+	
 	DeimosAmmuntionMechanic = function(self)
 			local number = 1
 	        while true do
@@ -122,7 +222,7 @@ end,
 				end
 			end	
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -141,7 +241,7 @@ end,
 				self:ForkThread(self.DeimosAmmuntionEnhancementManageStep2, 0)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -182,7 +282,7 @@ end,
 				end
 				end
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -194,7 +294,7 @@ end,
 				self:ForkThread(self.DeimosAmmuntionStorageStep2)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -206,7 +306,7 @@ end,
 				self:ForkThread(self.DeimosAmmuntionStorageStep1)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -218,7 +318,7 @@ end,
 				self:ForkThread(self.DeimosArtilleryStep2)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -230,7 +330,7 @@ end,
 				self:ForkThread(self.DeimosArtilleryStep1)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -242,7 +342,7 @@ end,
 				self:ForkThread(self.CheckAssaultDroneStationStep2)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -254,7 +354,7 @@ end,
 				self:ForkThread(self.CheckAssaultDroneStationStep1)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -266,7 +366,7 @@ end,
 				self:ForkThread(self.CheckDetectorTowerStep2)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -278,7 +378,7 @@ end,
 				self:ForkThread(self.CheckDetectorTowerStep1)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -290,7 +390,7 @@ end,
 				self:ForkThread(self.CheckExospireStep2)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -302,7 +402,7 @@ end,
 				self:ForkThread(self.CheckExospireStep1)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -314,7 +414,7 @@ end,
 				self:ForkThread(self.CheckSensorFlowerStep2)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -326,7 +426,7 @@ end,
 				self:ForkThread(self.CheckSensorFlowerStep1)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -338,7 +438,7 @@ end,
 				self:ForkThread(self.CheckDetectorFactoryStriderStep2)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -350,7 +450,7 @@ end,
 				self:ForkThread(self.CheckDetectorFactoryStriderStep1)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -362,7 +462,7 @@ end,
 				self:ForkThread(self.CheckScoutDroneStep2)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -374,7 +474,7 @@ end,
 				self:ForkThread(self.CheckScoutDroneStep1)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -386,7 +486,7 @@ end,
 				self:ForkThread(self.CheckCommissarStep2)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -398,7 +498,7 @@ end,
 				self:ForkThread(self.CheckCommissarStep1)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -410,7 +510,7 @@ end,
 				self:ForkThread(self.CheckModuularMechStep2)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	
@@ -422,7 +522,7 @@ end,
 				self:ForkThread(self.CheckModuularMechStep1)
 				break
 			end
-			WaitSeconds(1)
+			WaitSeconds(0.01)
 			end
     end,
 	

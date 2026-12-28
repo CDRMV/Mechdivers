@@ -148,11 +148,11 @@ UnitBlueprint {
         UniformScale = 4.0,
     },
     Economy = {
-        BuildCostEnergy = 731250,
-        BuildCostMass = 45000,
+        BuildCostEnergy = 350000,
+        BuildCostMass = 28000,
+        BuildTime = 21000,
         BuildRate = 180,
 		MaintenanceConsumptionPerSecondEnergy = 25,
-        BuildTime = 33750,
         BuildableCategory = {
             'cskmdaa0303',
         },

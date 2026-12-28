@@ -8,10 +8,13 @@
 #**  Copyright © 2005 Gas Powered Games, Inc.  All rights reserved.
 #****************************************************************************
 
-local TRadarUnit = import('/lua/terranunits.lua').TRadarUnit
+local TFactoryUnit = import('/lua/defaultunits.lua').FactoryUnit
 
-UEB3101 = Class(TRadarUnit) {
-
+UEBMD00304 = Class(TFactoryUnit) {
+    OnFailedToBuild = function(self)
+        TFactoryUnit.OnFailedToBuild(self)
+		self:RequestRefreshUI()
+    end,
 }
 
-TypeClass = UEB3101
+TypeClass = UEBMD00304
