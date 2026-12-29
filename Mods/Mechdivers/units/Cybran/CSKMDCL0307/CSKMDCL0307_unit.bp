@@ -337,6 +337,7 @@ UnitBlueprint {
             CollideFriendly = false,
             Damage = 15,
 			DamageRadius = 3,
+			DamageFriendly = false,
             DoTPulses = 10,
             DoTTime = 6,
             DamageType = 'Normal',

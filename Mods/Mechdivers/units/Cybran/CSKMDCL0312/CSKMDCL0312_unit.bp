@@ -275,6 +275,7 @@ UnitBlueprint {
 			DamageRadius = 3,
             DoTPulses = 10,
             DoTTime = 6,
+			DamageFriendly = false,
             DamageType = 'Normal',
             DisplayName = 'Light Pulse Laser',
             FireTargetLayerCapsTable = {
@@ -361,6 +362,7 @@ UnitBlueprint {
 			DamageRadius = 3.5,
             DoTPulses = 10,
             DoTTime = 6,
+			DamageFriendly = false,
             DamageType = 'Normal',
             DisplayName = 'Light Pulse Laser',
             FireTargetLayerCapsTable = {

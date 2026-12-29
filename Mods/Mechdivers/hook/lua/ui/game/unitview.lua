@@ -203,6 +203,7 @@ local MyUnitIdTable = {
 	  cskmdcl0102b=true,
 	  cskmdcl0103=true, 
 	  cskmdcl0104=true, 
+	  cskmdcl0104b=true, 
 	  cskmdcl0105=true, 
 	  cskmdcl0105b=true,
 	  cskmdcl0106=true, 
@@ -238,7 +239,7 @@ local MyUnitIdTable = {
 	  cskmdcl0317=true, 	
 	  cskmdcl0318=true, 	
 	  cskmdcl0319=true,
-	  cskmdcl0320=true, 		  
+	  cskmdcl0320=true,  		  
 
 -- Structures 
 	  -- Beacons --

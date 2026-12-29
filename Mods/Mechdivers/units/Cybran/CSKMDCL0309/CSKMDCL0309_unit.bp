@@ -337,6 +337,7 @@ UnitBlueprint {
             BallisticArc = 'RULEUBA_LowArc',
             CollideFriendly = false,
             Damage = 15,
+			DamageFriendly = false,
 			DamageRadius = 3,
             DoTPulses = 10,
             DoTTime = 6,

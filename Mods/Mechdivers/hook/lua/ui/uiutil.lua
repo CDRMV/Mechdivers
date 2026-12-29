@@ -202,6 +202,7 @@ local MyUnitIdTable = {
 	  cskmdcl0102b=true,
 	  cskmdcl0103=true, 
 	  cskmdcl0104=true, 
+	  cskmdcl0104b=true, 
 	  cskmdcl0105=true, 
 	  cskmdcl0105b=true,
 	  cskmdcl0106=true, 
