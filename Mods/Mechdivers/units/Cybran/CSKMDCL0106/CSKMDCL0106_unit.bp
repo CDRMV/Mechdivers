@@ -68,8 +68,8 @@ UnitBlueprint {
     Description = 'Advanced Light Jetpack Bot',
     Display = {
 		JetPackEffectBones = {'B01_Exhaust01', 'B01_Exhaust02'},
-	    Abilities = {
-			'Jetpack Toggle Button is available if the Unit is moving',
+		Abilities = {
+            'Executes an Attack Jump to an enemy Unit in an specific Range',
         },
         AnimationDeath = {
             {
@@ -127,15 +127,7 @@ UnitBlueprint {
         },
         FactionName = 'Cybran',
         Icon = 'land',
-        OrderOverrides = {
-			RULEUTC_WeaponToggle = {
-				helpText = 'JetPack',
-            },
-        },
         TechLevel = 'RULEUTL_Advanced',
-        ToggleCaps = {
-			RULEUTC_WeaponToggle = true,
-        },
         UnitName = 'Assault Raider',
         UnitWeight = 1,
     },

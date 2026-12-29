@@ -64,10 +64,9 @@ UnitBlueprint {
     },
     Description = 'Advanced Jetpack Assault Bot',
     Display = {
-		AirDummyUnit = 'CSKMDJP0100',
 		JetPackEffectBones = {'B04_Exhaust01', 'B04_Exhaust02'},
-	    Abilities = {
-			'Jetpack Toggle Button is available if the Unit is moving',
+		Abilities = {
+            'Executes an Attack Jump to an enemy Unit in an specific Range',
         },
         AnimationDeath = {
             {

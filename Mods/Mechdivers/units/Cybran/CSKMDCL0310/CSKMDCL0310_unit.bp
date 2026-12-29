@@ -128,7 +128,6 @@ UnitBlueprint {
 		JetPackEffectBones = {'B01_LExhaust', 'B01_RExhaust'},
 		Abilities = {
 			'Executes an Attack Jump to an enemy Unit in an specific Range',
-			'Jetpack Toggle Button is available if the Unit is moving',
         },
         AnimationDeath = {
             {
@@ -205,15 +204,7 @@ UnitBlueprint {
         },
         FactionName = 'Cybran',
         Icon = 'land',
-        OrderOverrides = {
-			RULEUTC_SpecialToggle = {
-				helpText = 'JetPack',
-            },
-        },
         TechLevel = 'RULEUTL_Secret',
-        ToggleCaps = {
-			RULEUTC_SpecialToggle = true,
-        },
         UnitName = 'Jet Brigade Hulk Scorcher',
         UnitWeight = 1,
     },
