@@ -112,15 +112,12 @@ UnitBlueprint {
         UnitName = 'Light Fusion MG Emplacement',
         UnitWeight = 1,
 		OrderOverrides = {
-			RULEUTC_IntelToggle = {
-                bitmapId = 'Vision',
-				helpText = 'Show/Hide Ferry Beacon',
-            },
-			RULEUTC_WeaponToggle = {
+			RULEUTC_SpecialToggle = {
 			    bitmapId = 'Deploy',
 				helpText = 'Man/Unman the Turret',
             },
         },
+		ToggleCaps = { RULEUTC_SpecialToggle = true},
     },
     Intel = {
         VisionRadius = 24,

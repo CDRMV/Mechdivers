@@ -18,6 +18,17 @@ local EffectUtils = import('/lua/effectutilities.lua')
 local Effects = import('/lua/effecttemplates.lua')
 local explosion = import('/lua/defaultexplosions.lua')
 local CreateDeathExplosion = explosion.CreateDefaultHitExplosionAtBone
+local RAMPEN = { { 'Door2', -107 } }          -- eine Heckrampe; Winkel passt zum Modell
+local FUSS = -1.30      -- Fuss der offenen Rampe (nach hinten ist negativ)
+local OBEN = -0.80      -- Oberkante der Rampe = Heckoeffnung
+local REICHWEITE = 9
+-- Stellplaetze in Spielkoordinaten (x quer, z nach vorn); Schieber fahren den Platz-Knochen die Rampe entlang
+local PLATZ = { { 0, 0 }, }
+local PLAETZE = table.getn(PLATZ)
+local FRACHT_ID = 'uel0106'       -- nur Mech Marines
+local DECK = 0.145
+local FAHRT = 1.5
+
 
 CSKMDTL0303 = Class(TWalkingLandUnit) {
 
@@ -150,21 +161,17 @@ CSKMDTL0303 = Class(TWalkingLandUnit) {
 	OnStopBeingBuilt = function(self,builder,layer)
         TWalkingLandUnit.OnStopBeingBuilt(self,builder,layer)
 		self.build = true
+		self.Fracht = {}
+        self.Rampen = {}
+        self.Schieber = {}
+        self.Dreher = {}
+        self.Kommen = {}
+        self.Reihe = {}
 		if self:GetAIBrain().BrainType == 'Human' then
 		SetIgnoreArmyUnitCap(self:GetArmy(), true)
 		local position = self:GetPosition()
 		self.unit = CreateUnitHPR('UEL0106', self:GetArmy(), position[1], position[2], position[3], 0, 0, 0)
-		self.unit:AttachBoneTo(-2, self, 'Bot')
-		self.unit:SetDoNotTarget(true)
-		self.unit.CanTakeDamage = false
-		self.unit.CanBeKilled = false
-		self.unit:SetWeaponEnabledByLabel('ArmCannonTurret', false)
-		self.unit:RemoveCommandCap('RULEUCC_Attack')
-		self.unit:RemoveCommandCap('RULEUCC_RetaliateToggle')
-		self.unit:RemoveCommandCap('RULEUCC_Stop')
-		self.unit:SetCollisionShape('Box', 0, 0, 0, 0, 0 ,0)
 		self.unit:HideBone(0, true)
-		self.unit:SetUnSelectable(true)
 		--self.unit:HideRifle()
 		SetIgnoreArmyUnitCap(self:GetArmy(), false)
 		end
@@ -176,16 +183,18 @@ CSKMDTL0303 = Class(TWalkingLandUnit) {
 		self.AnimationManipulator:PlayAnim('/Mods/Mechdivers/units/UEF/CSKMDTL0303/CSKMDTL0303_Afold01.sca', false):SetRate(0)
 		self.load = true
 		self.fold = false
+        self.Trash:Add(ForkThread(self.Wachen, self))
+        self.Schieber[1] = CreateSlider(self, 'Bot', 0, 0, 0, FAHRT)
+        self.Trash:Add(self.Schieber[1])
+        self.Dreher[1] = CreateRotator(self, 'Bot', 'y', 0, 300)
+        self.Trash:Add(self.Dreher[1])
+		self.Rampen[1] = CreateRotator(self, 'Rampe', 'x', 0, -110)
+        self.Trash:Add(self.Rampen[1])
+		local platz = self:PlatzFuer()
+		self:Aufnehmen(self.unit, platz)
     end,
 	
 	DeathThread = function( self, overkillRatio , instigator)  
-		if self.fold == true then
-		
-		elseif self.fold == false then
-		if self.DeathAnimManip then
-            WaitFor(self.DeathAnimManip)
-        end
-		end
 		local army = self:GetArmy()
 		CreateAttachedEmitter(self, 'L_Gatling_Arm', army, '/effects/emitters/destruction_explosion_concussion_ring_03_emit.bp')
         CreateAttachedEmitter(self,'L_Gatling_Arm', army, '/effects/emitters/explosion_fire_sparks_02_emit.bp')
@@ -226,66 +235,10 @@ CSKMDTL0303 = Class(TWalkingLandUnit) {
         TWalkingLandUnit.OnScriptBitSet(self, bit)
 		ForkThread(function()
 		if bit == 1 then 
-		self:RemoveCommandCap('RULEUCC_Move')
-		self:RemoveCommandCap('RULEUCC_Attack')
-		self:RemoveCommandCap('RULEUCC_Patrol')
-		self:RemoveCommandCap('RULEUCC_Stop')
-		self:SetFireState(1)
-		self:RemoveCommandCap('RULEUCC_RetaliateToggle')
-		self:RemoveCommandCap('RULEUCC_Guard')
-		self:SetImmobile(true)
-		self.AnimationManipulator:SetRate(1)
-		WaitFor(self.AnimationManipulator)
-		self:AddToggleCap('RULEUTC_SpecialToggle')
-		SetIgnoreArmyUnitCap(self:GetArmy(), true)
-		local position = self:GetPosition()
-		self.Beacon = CreateUnitHPR('UEB5102', self:GetArmy(), position[1], position[2], position[3], 0, 0, 0)
-		SetIgnoreArmyUnitCap(self:GetArmy(), false)
-		self:AddToggleCap('RULEUTC_IntelToggle')
-		self:AddToggleCap('RULEUTC_WeaponToggle')
-		self:SetScriptBit('RULEUTC_WeaponToggle', true)
+self:Entladen()
 		self.fold = true
 		elseif bit == 7 then
-		if self.build == true then
-		self:SetScriptBit('RULEUTC_SpecialToggle', false)
-		self.build = false
-		else
-		self.load = true
-		local position = self.Beacon:GetPosition()
-			local units = self.Beacon:GetAIBrain():GetUnitsAroundPoint(categories.MOBILE + categories.LAND + categories.TECH1, position, 10, 'Ally')
-			local number = 0
-            for _,unit in units do
-			if unit:IsUnitState('WaitForFerry') and unit:GetBlueprint().General.UnitName == '<LOC uel0106_name>Mech Marine' then
-			if number < 1 then
-			unit:AttachBoneTo(-2, self, 'Exit')
-			unit:SetDoNotTarget(true)
-			unit.CanTakeDamage = false
-			unit.CanBeKilled = false
-			unit:SetWeaponEnabledByLabel('ArmCannonTurret', false)
-			unit:RemoveCommandCap('RULEUCC_Attack')
-			unit:RemoveCommandCap('RULEUCC_RetaliateToggle')
-			unit:RemoveCommandCap('RULEUCC_Stop')
-			unit:SetUnSelectable(true)
-			unit:HideBone(0, true)
-			WaitSeconds(1)
-			unit:DetachFrom(true)
-			unit:AttachBoneTo(-2, self, 'Bot')
-			--unit:HideRifle()
-			unit:SetCollisionShape('Box', 0, 0, 0, 0, 0, 0)
-			IssueClearCommands({unit})
-			self:SetScriptBit('RULEUTC_WeaponToggle', false)
-			--self:RemoveToggleCap('RULEUTC_SpecialToggle')
-			self:AddToggleCap('RULEUTC_WeaponToggle')
-			self:SetDoNotTarget(false)
-			number = number + 1
-			else
-			end
-			else
-            end
-			end	
-		end	
-		elseif bit == 3 then
-		self.Beacon:HideBone(0, true)
+		self:Entladen()
         end	
 		end)
     end,
@@ -294,120 +247,302 @@ CSKMDTL0303 = Class(TWalkingLandUnit) {
         TWalkingLandUnit.OnScriptBitClear(self, bit)
 		ForkThread(function()
 		if bit == 1 then 
-		self.Beacon:Destroy()
-		self:RemoveToggleCap('RULEUTC_IntelToggle')
-		self:RemoveToggleCap('RULEUTC_SpecialToggle')
-		self.AnimationManipulator:SetRate(-1)
-		WaitFor(self.AnimationManipulator)
-		self:SetImmobile(false)
-		self:AddCommandCap('RULEUCC_Move')
-		self:AddCommandCap('RULEUCC_Attack')
-		self:AddCommandCap('RULEUCC_Patrol')
-		self:AddCommandCap('RULEUCC_Stop')
-		self:SetFireState(0)
-		self:AddCommandCap('RULEUCC_RetaliateToggle')
-		self:AddCommandCap('RULEUCC_Guard')
+self:Entladen()
 		self.fold = false
 		elseif bit == 7 then
-		self.load = false
-		local units = self:GetCargo()
-		local position = self:GetPosition()
-		self:HideBone('Bot', true)
-        for _, unit in units do
-			unit:DetachFrom(true)
-			unit:AttachBoneTo(-2, self, 'Exit')
-			WaitSeconds(1)
-			Warp(unit, {position[1] + math.random(-1,1), GetTerrainHeight(position[1], position[3]), position[3] + math.random(-1,1)}, self:GetOrientation())
-			--unit:ShowRifle()
-			unit:SetDoNotTarget(false)
-			unit:SetUnSelectable(false)
-			unit.CanTakeDamage = true
-			unit.CanBeKilled = true
-			unit:SetWeaponEnabledByLabel('ArmCannonTurret', true)
-			unit:AddCommandCap('RULEUCC_Attack')
-			unit:AddCommandCap('RULEUCC_RetaliateToggle')
-			unit:AddCommandCap('RULEUCC_Stop')
-			unit:SetCollisionShape('Box', 0, 0,0, 0.6, 0.6, 0.6)
-			unit:DetachFrom(true)
-			unit:ShowBone(0, true)
-			self:RemoveToggleCap('RULEUTC_WeaponToggle')
-			self:SetDoNotTarget(true)
-        end
-		elseif bit == 3 then
-		self.Beacon:ShowBone(0, true)
+		self:Entladen()
 		end
 		end)
     end,
 	
-	OnTransportDetach = function(self, attachBone, unit)
-    TWalkingLandUnit.OnTransportDetach(self, attachBone, unit)
-        unit:AttachBoneTo(-2, self, 'Bot')
+    Rampe = function(self, unten)
+        for i, r in RAMPEN do
+            self.Rampen[i]:SetGoal(unten and r[2] or 0)
+        end
     end,
-	
-	OnKilled = function(self, instigator, type, overkillRatio)
-	if self.Beacon then
-	self.Beacon:Destroy()
-	end	
-	
-	
-	if self.load == false then
-	
-	else
-	
-	local units = self:GetCargo()
-	if units[1] == nil then
-		
-	else
-	units[1]:Destroy()
-	end
-	
-	local RandomNumber = math.random(1, 2)
-	if RandomNumber == 2 then
-	SetIgnoreArmyUnitCap(self:GetArmy(), true)
-	local position = self:GetPosition()
-	local orientation = self:GetOrientation()
-	local angle = 2 * math.acos(orientation[2])
-	self.unit = CreateUnitHPR('UEL0106', self:GetArmy(), position[1], position[2], position[3], 0, angle, 0)
-	self.unit.CanTakeDamage = false
-	self.unit.CanBeKilled = false
-	SetIgnoreArmyUnitCap(self:GetArmy(), false)
+
+    -- Einladen: Fahrzeug auswaehlen und den Transporter anklicken (Befehl "Bewachen"). Knopf: ausladen.
+    Entladen = function(self)
+        if self.Entlaedt then return end
+        self.Entlaedt = true
+        self.Kommen = {}
+        self.Reihe = {}
+        self.Trash:Add(ForkThread(self.Ausladen, self))
+    end,
+
+    -- ohne Basisfunktion: die wuerde beim Marine die Transport-Faltanimation abspielen
+    OnTransportDetach = function(self, attachBone, unit)
+        self:MarkWeaponsOnTransport(unit, false)
+    end,
+
+    Passt = function(self, v)
+        if v == self or v:IsDead() or v.AufDeck or v:GetArmy() ~= self:GetArmy() then return false end
+        if v:GetFractionComplete() < 1 or v:IsUnitState('Attached') then return false end
+        return string.lower(v:GetUnitId()) == FRACHT_ID
+    end,
+
+    -- Platz-Knochen nach (x, hoehe, z) im Fahrzeug schieben und warten
+    Schiebe = function(self, i, x, y, z, tempo)
+        local s = self.Schieber[i]
+        s:SetSpeed(tempo or FAHRT)
+        s:SetGoal(x - PLATZ[i][1], y - DECK, z - PLATZ[i][2])
+        WaitFor(s)
+    end,
+
+    Freier = function(self)
+        for i = 1, PLAETZE do
+            local v = self.Fracht[i]
+            if not v or v:IsDead() then return i end
+        end
+        return nil
+    end,
+
+    -- freier Platz, der vorderste zuerst (laeuft durch niemanden durch)
+    PlatzFuer = function(self)
+        for i = 1, PLAETZE do                       -- vorderste Plaetze zuerst
+            local v = self.Fracht[i]
+            if not v or v:IsDead() then return i end
+        end
+        return nil
+    end,
+
+    -- k-ter Wartepunkt: hintereinander von der Rampe weg
+    Wartepunkt = function(self, k)
+        local r = self:GetPosition('Hinten')
+        local m = self:GetPosition()
+        local dx, dz = r[1] - m[1], r[3] - m[3]
+        local lang = math.sqrt(dx * dx + dz * dz)
+        local ab = (k - 1) * 1.1
+        return { r[1] + dx / lang * ab, r[2], r[3] + dz / lang * ab }
+    end,
+
+    -- nimmt an Bord, wer den Befehl auf den Transporter bekommen hat: Platz fuer Platz der Reihe nach
+    Wachen = function(self)
+        local ruhe = 0
+        while not self:IsDead() do
+            if not self.Entlaedt then
+                local belegt = 0
+                for i = 1, PLAETZE do
+                    local f = self.Fracht[i]
+                    if f and not f:IsDead() then belegt = belegt + 1 end
+                end
+                -- neue Anwaerter, die naechsten zuerst
+                local neue = {}
+                for k, v in self:GetGuards() do
+                    if self:Passt(v) and not self.Kommen[v:GetEntityId()]
+                        and VDist3(v:GetPosition(), self:GetPosition()) < REICHWEITE then
+                        table.insert(neue, { v = v, weit = VDist3(v:GetPosition(), self:GetPosition()), zeit = 0 })
+                    end
+                end
+                table.sort(neue, function(x, y) return x.weit < y.weit end)
+                for k, e in neue do
+                    if belegt + table.getn(self.Reihe) < PLAETZE then
+                        self.Kommen[e.v:GetEntityId()] = true
+                        table.insert(self.Reihe, e)
+                        IssueClearCommands({ e.v })
+                        IssueMove({ e.v }, self:Wartepunkt(table.getn(self.Reihe)))
+                    end
+                end
+                -- Ungueltige aus der Reihe nehmen, dann aufruecken lassen
+                for k = table.getn(self.Reihe), 1, -1 do
+                    local e = self.Reihe[k]
+                    if not self:Passt(e.v) or e.zeit > 80 then
+                        self.Kommen[e.v:GetEntityId()] = nil
+                        table.remove(self.Reihe, k)
+                    end
+                end
+                if table.getn(self.Reihe) > 0 then
+                    ruhe = 0
+                    local erster = self.Reihe[1]
+                    erster.zeit = erster.zeit + 1
+                    for k, e in self.Reihe do
+                        if e.v:IsIdleState() and VDist3(e.v:GetPosition(), self:Wartepunkt(k)) > 0.6 then
+                            IssueMove({ e.v }, self:Wartepunkt(k))
+                        end
+                    end
+                    local platz = self:PlatzFuer()
+                    if platz and VDist3(erster.v:GetPosition(), self:Wartepunkt(1)) < 1.3 then
+                        table.remove(self.Reihe, 1)
+                        self.Kommen[erster.v:GetEntityId()] = nil
+                        self:Aufnehmen(erster.v, platz)
+                        for k, e in self.Reihe do                   -- aufruecken
+                            if not e.v:IsDead() then
+                                IssueClearCommands({ e.v })
+                                IssueMove({ e.v }, self:Wartepunkt(k))
+                            end
+                        end
+                    end
+                elseif ruhe < 8 then
+                    ruhe = ruhe + 1
+                    if ruhe == 8 then  end
+                end
+            end
+            WaitTicks(5)
+        end
+    end,
+
+    -- Laufanimation des Marines an/aus, Tempo passend zum Schieben
+    Lauf = function(self, v, an)
+        if v:IsDead() then return end
+        if v.Lauf then
+            v.Lauf:Destroy()
+            v.Lauf = nil
+        end
+        if an then
+            local bp = v:GetBlueprint()
+            v.Lauf = CreateAnimator(v)
+            v.Lauf:PlayAnim(bp.Display.AnimationWalk, true)
+            v.Lauf:SetRate((bp.Display.AnimationWalkRate or 1) * FAHRT / bp.Physics.MaxSpeed)
+            v.Trash:Add(v.Lauf)
+        end
+    end,
+
+    Aufnehmen = function(self, v, platz)
+	self.AnimationManipulator:SetRate(1)
+        local x, z = PLATZ[platz][1], PLATZ[platz][2]
+        --self:Schiebe(platz, x, 0.01, FUSS, 100)        -- Knochen an den Fuss der Rampe
+        if self:Passt(v) and not self.Entlaedt then
+            IssueClearCommands({ v })
+            v.AufDeck = true
+            v:AttachBoneTo(-2, self, 'Bot')
+		v:SetDoNotTarget(true)
+		v.CanTakeDamage = false
+		v.CanBeKilled = false
+		v:SetWeaponEnabledByLabel('ArmCannonTurret', false)
+		v:RemoveCommandCap('RULEUCC_Attack')
+		v:RemoveCommandCap('RULEUCC_RetaliateToggle')
+		v:RemoveCommandCap('RULEUCC_Stop')
+		v:SetCollisionShape('Box', 0, 0, 0, 0, 0 ,0)
+		v:HideBone(0, true)
+		v:SetUnSelectable(true)
+            self.Fracht[platz] = v
+            self:Lauf(v, true)
+           -- self:Schiebe(platz, x, DECK, OBEN)         -- Rampe hoch
+           -- self:Schiebe(platz, x, DECK, z)
+            self:Lauf(v, false)
+			self.AnimationManipulator:SetRate(-1)
+		self:AddCommandCap('RULEUCC_Move')
+		self:AddCommandCap('RULEUCC_Attack')
+		self:AddCommandCap('RULEUCC_Patrol')
+		self:AddCommandCap('RULEUCC_Stop')
+		self:AddCommandCap('RULEUCC_Guard')
+		self:SetFireState(0)
+		self:AddCommandCap('RULEUCC_RetaliateToggle')
+		self:AddCommandCap('RULEUCC_Guard')
+		self:SetImmobile(false)
+        end
+    end,
+
+    Ausladen = function(self)
+	self:RemoveCommandCap('RULEUCC_Move')
+	self:RemoveCommandCap('RULEUCC_Attack')
+	self:RemoveCommandCap('RULEUCC_Patrol')
+	self:RemoveCommandCap('RULEUCC_Stop')
+	self:SetFireState(1)
+	self:RemoveCommandCap('RULEUCC_RetaliateToggle')
+	self:RemoveCommandCap('RULEUCC_Guard')
+	self:SetImmobile(true)
+	self.AnimationManipulator:SetRate(1)
+        IssueClearCommands({ self })
+        WaitSeconds(1.5)                                  -- laufende Auffahrt zu Ende kommen lassen
+        --self:Rampe(true)
+        WaitSeconds(1)
+        for i = PLAETZE, 1, -1 do
+            local v = self.Fracht[i]
+            if v and not v:IsDead() then
+                self:Lauf(v, true)
+                self.Dreher[i]:SetSpeed(300)
+                self.Dreher[i]:SetGoal(180)                           -- erst umdrehen
+                WaitFor(self.Dreher[i])
+                self:Schiebe(i, 0, DECK, OBEN)                        -- vorwaerts zur Rampe
+                self:Schiebe(i, 0, 0.01, FUSS)                        -- Rampe runter
+                self:Lauf(v, false)
+                local blick = v:GetOrientation()  
+				-- schaut nach hinten raus
+                v:DetachFrom(true)
+                v.AufDeck = nil
+                local p, m = self:GetPosition('Hinten'), self:GetPosition()
+                Warp(v, p, blick)
+							v:SetDoNotTarget(false)
+			v:SetUnSelectable(false)
+			v.CanTakeDamage = true
+			v.CanBeKilled = true
+			v:SetWeaponEnabledByLabel('ArmCannonTurret', true)
+			v:AddCommandCap('RULEUCC_Attack')
+			v:AddCommandCap('RULEUCC_RetaliateToggle')
+			v:AddCommandCap('RULEUCC_Stop')
+			v:SetCollisionShape('Box', 0, 0,0, 0.6, 0.6, 0.6)
+			v:ShowBone(0, true)
+                IssueClearCommands({ v })
+                IssueMove({ v }, { p[1] + (p[1] - m[1]) * (0.4 + (PLAETZE - i + 1) * 0.4), p[2], p[3] + (p[3] - m[3]) * (0.4 + (PLAETZE - i + 1) * 0.4) })
+                WaitSeconds(0.6)
+            end
+            self:Schiebe(i, PLATZ[i][1], DECK, PLATZ[i][2], 100)
+            self.Dreher[i]:SetSpeed(10000)
+            self.Dreher[i]:SetGoal(0)
+            self.Fracht[i] = nil
+        end
+        WaitSeconds(1)
+        --self:Rampe(false)
+        self.Entlaedt = nil
+    end,
+
+    OnKilled = function(self, instigator, type, overkillRatio)
 	ForkThread(function()
-	WaitSeconds(1)
-	end)
-	self.unit.CanTakeDamage = true
-	self.unit.CanBeKilled = true
-	end
-	end	
+        for i = PLAETZE, 1, -1 do
+            local v = self.Fracht[i]
+            if v and not v:IsDead() then
+                v:AttachBoneTo(-2, self, 'Bot')
+            end
+        end
+				 self.Trash:Add(ForkThread(self.Ausladen, self))
+			WaitSeconds(5)
+        self.Dead = true
+    
+        local bp = self:GetBlueprint()
+        if self:GetCurrentLayer() == 'Water' and bp.Physics.MotionType == 'RULEUMT_Hover' then
+            self:PlayUnitSound('HoverKilledOnWater')
+        end
+        
+        if self:GetCurrentLayer() == 'Land' and bp.Physics.MotionType == 'RULEUMT_AmphibiousFloating' then
+            --Handle ships that can walk on land...
+            self:PlayUnitSound('AmphibiousFloatingKilledOnLand')
+        else
+            self:PlayUnitSound('Killed')
+        end
+        
 
+        #If factory, destory what I'm building if I die
+        if EntityCategoryContains(categories.FACTORY, self) then
+            if self.UnitBeingBuilt and not self.UnitBeingBuilt:IsDead() and self.UnitBeingBuilt:GetFractionComplete() != 1 then
+                self.UnitBeingBuilt:Kill()
+            end
+        end
 
-    TWalkingLandUnit.OnKilled(self, instigator, type, overkillRatio)	
-    end,
+        if self.PlayDeathAnimation and not self:IsBeingBuilt() then
+            self:ForkThread(self.PlayAnimationThread, 'AnimationDeath')
+            self:SetCollisionShape('None')
+        end
+        self:OnKilledVO()
+        self:DoUnitCallbacks( 'OnKilled' )
+        self:DestroyTopSpeedEffects()
 
-	OnReclaimed = function(self, reclaimer)
-		if self.Beacon then
-		self.Beacon:Destroy()
-		end
-		
-		if self.load == false then
-		
-		else
-		local units = self:GetCargo()
-		if units[1] == nil then
-		
-		else
-			units[1]:ShowBone(0, true)
-			units[1]:SetDoNotTarget(false)
-			units[1]:SetUnSelectable(false)
-			units[1].CanTakeDamage = true
-			units[1].CanBeKilled = true
-			units[1]:SetWeaponEnabledByLabel('ArmCannonTurret', true)
-			units[1]:SetCollisionShape('Box', 0, 0,0, 0.45, 0.55, 0.35)
-			units[1]:DetachFrom(true)
-			units[1]:AddCommandCap('RULEUCC_Attack')
-			units[1]:AddCommandCap('RULEUCC_RetaliateToggle')
-			units[1]:AddCommandCap('RULEUCC_Stop')
-		end
-		end
+        if self.UnitBeingTeleported and not self.UnitBeingTeleported:IsDead() then
+            self.UnitBeingTeleported:Destroy()
+            self.UnitBeingTeleported = nil
+        end
+
+        #Notify instigator that you killed me.
+        if instigator and IsUnit(instigator) then
+            instigator:OnKilledUnit(self)
+        end
+        if self.DeathWeaponEnabled != false then
+            self:DoDeathWeapon()
+        end
+        self:DisableShield()
+        self:DisableUnitIntel()
+        self:ForkThread(self.DeathThread, overkillRatio , instigator)
+		end)
     end,
 	  
 }

@@ -112,12 +112,12 @@ UnitBlueprint {
         SubThreatLevel = 0,
         SurfaceThreatLevel = 18,
     },
-    Description = 'Heavy Bomber (Armor-Piercing Bombs)',
+    Description = 'Heavy Bomber (200kg Bombs)',
     Display = {
         Abilities = {
             '<LOC ability_omni>Omni Sensor',
             '<LOC ability_radar>Radar',
-			'Armed with 24 Armor-Piercing Bombs and an Air to Air Flakcannon',
+			'Armed with 12 200kg Bombs and two Air to Air Flakcannons.',
 			'<LOC ability_aa>Anti-Air',
         },
         LayerChangeEffects = {

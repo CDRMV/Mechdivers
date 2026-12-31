@@ -112,12 +112,12 @@ UnitBlueprint {
         SubThreatLevel = 0,
         SurfaceThreatLevel = 18,
     },
-    Description = 'Heavy Bomber (Antimatter Bombs)',
+    Description = 'Heavy Bomber (Heavy Strafing)',
     Display = {
         Abilities = {
             '<LOC ability_omni>Omni Sensor',
             '<LOC ability_radar>Radar',
-			'Armed with 24 Armor-Piercing Bombs and an Air to Air Flakcannon',
+			'Armed with Air to Ground Miniguns and two Air to Air Flakcannons',
 			'<LOC ability_aa>Anti-Air',
         },
         LayerChangeEffects = {
@@ -147,7 +147,7 @@ UnitBlueprint {
             LODs = {
                 {
 					MeshName = '/Mods/Mechdivers/units/UEF/CSKMDTA0303/CSKMDTA0303_lod0.scm',
-					AlbedoName = '/Mods/Mechdivers/units/UEF/CSKMDTA0303/CSKMDTA0303_Albedo5.dds',
+					AlbedoName = '/Mods/Mechdivers/units/UEF/CSKMDTA0303/CSKMDTA0303_Albedo.dds',
 					SpecularName = '/Mods/Mechdivers/units/UEF/CSKMDTA0303/CSKMDTA0303_SpecTeam.dds',
 					NormalsName = '/Mods/Mechdivers/units/UEF/CSKMDTA0303/CSKMDTA0303_NormalsTs.dds',
                     LODCutoff = 300,
@@ -285,9 +285,9 @@ UnitBlueprint {
             BallisticArc = 'RULEUBA_None',
             BombDropThreshold = 3.5,
             CollideFriendly = false,
-            Damage = 1900,
+            Damage = 500,
             DamageFriendly = true,
-            DamageRadius = 3.5,
+            DamageRadius = 1.5,
             DamageType = 'Normal',
             DisplayName = 'Napalm Carpet Bomb',
             FireTargetLayerCapsTable = {
@@ -299,23 +299,23 @@ UnitBlueprint {
             Label = 'Bomb',
             MaxRadius = 65,
 			MuzzleSalvoDelay = 0.02,
-            MuzzleSalvoSize = 12,
+            MuzzleSalvoSize = 20,
             MuzzleVelocity = 0,
             NeedToComputeBombDrop = true,
-            ProjectileId = '/projectiles/TIFSmallYieldNuclearBomb01/TIFSmallYieldNuclearBomb01_proj.bp',
+            ProjectileId = '/projectiles/TDFMachineGun01/TDFMachineGun01_proj.bp',
             ProjectilesPerOnFire = 1,
             RackBones = {
                 {
                     MuzzleBones = {
-                        'Bomb1',
+                        'Gun1',
                     },
-                    RackBone = 'Bomb1',
+                    RackBone = 'Gun1',
                 },
 				{
                     MuzzleBones = {
-						'Bomb2',
+						'Gun2',
                     },
-                    RackBone = 'Bomb2',
+                    RackBone = 'Gun2',
                 },
             },
 			RackFireTogether = true,

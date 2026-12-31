@@ -154,21 +154,12 @@ UnitBlueprint {
             RULEUCC_Transport = true,
         },
 		OrderOverrides = {
-		    RULEUTC_ShieldToggle = {
-                bitmapId = 'Vision',
-				helpText = 'Show/Hide Ferry Beacon',
-            },
-            RULEUTC_WeaponToggle = {
-                bitmapId = 'Ferry',
-				helpText = 'Open/Close the Door + Create/Destroy Ferry Beacon',
-            },
 			RULEUTC_SpecialToggle = {
                 bitmapId = 'Deploy',
 				helpText = 'Load/Unload Mech Marines',
             },
         },
 		ToggleCaps = {
-            RULEUTC_WeaponToggle = true,
 			RULEUTC_SpecialToggle = true,
         },
         FactionName = 'UEF',

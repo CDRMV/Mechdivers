@@ -215,15 +215,12 @@ UnitBlueprint {
 			    bitmapId = 'production',
 				helpText = 'Rotate the Wall to the Right',
             },
-			RULEUTC_IntelToggle = {
-                bitmapId = 'Vision',
-				helpText = 'Show/Hide Ferry Beacon',
-            },
 			RULEUTC_ProductionToggle = {
 			    bitmapId = 'Deploy',
 				helpText = 'Man/Unman the Turret',
             },
         },
+		ToggleCaps = { RULEUTC_SpecialToggle = true, RULEUTC_ProductionToggle = true, RULEUTC_WeaponToggle = true },
         FactionName = 'UEF',
         Icon = 'land',
         SelectionPriority = 5,

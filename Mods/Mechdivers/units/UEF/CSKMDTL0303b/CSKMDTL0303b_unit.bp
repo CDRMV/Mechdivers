@@ -432,17 +432,9 @@ UnitBlueprint {
 			    bitmapId = 'Deploy',
 				helpText = 'Load/Unload Pilot',
             },
-			RULEUTC_WeaponToggle = {
-                bitmapId = 'production',
-				helpText = 'Fold/Unfold',
-            },
-			RULEUTC_IntelToggle = {
-                bitmapId = 'Vision',
-				helpText = 'Show/Hide Ferry Beacon',
-            },
         },
 		ToggleCaps = {
-            RULEUTC_WeaponToggle = true,
+            RULEUTC_SpecialToggle = true,
         },
         FactionName = 'UEF',
         Icon = 'land',       
@@ -1280,7 +1272,7 @@ UnitBlueprint {
         {
             Damage = 250,
             DamageFriendly = true,
-            DamageRadius = 2,
+            DamageRadius = 1,
             DamageType = 'Normal',
             DummyWeapon = true,
             Label = 'DeathWeapon',
