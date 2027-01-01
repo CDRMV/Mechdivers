@@ -3,6 +3,7 @@ do
     local vorher = WorldView.OnUpdateCursor
     local ZIELE = {
 	uebmd0109 = true, 
+	uebmd0107 = true,
 	uebmd0110 = true,
 	cskmdtl0200 = true,
  	cskmdtl0201 = true,
@@ -10,6 +11,7 @@ do
 	cskmdtl0203 = true, 
 	cskmdtl0204 = true, 
 	cskmdtl0205 = true, 
+	cskmdtl0207 = true,
 	cskmdtl0300 = true,
 	cskmdtl0303 = true,
 	cskmdtl0303b = true,
@@ -21,6 +23,7 @@ do
 	
 	urbmd0105 = true,
 	urbmd0106 = true,
+	cskmdcl0200 = true
 	}
 
     local function EinsteigenMoeglich()
@@ -28,7 +31,7 @@ do
         local info = GetRolloverInfo()
         if not info or not info.blueprintId or not ZIELE[string.lower(info.blueprintId)] then return false end
         for k, u in GetSelectedUnits() or {} do
-            if string.lower(u:GetBlueprint().BlueprintId) == 'uel0106' or string.lower(u:GetBlueprint().BlueprintId) == 'cskmdcl0100' then 
+            if string.lower(u:GetBlueprint().BlueprintId) == 'uel0106' or string.lower(u:GetBlueprint().BlueprintId) == 'cskmdcl0100' or string.lower(u:GetBlueprint().BlueprintId) == 'cskmdcl0100b' then 
 			return true 
 			end
         end

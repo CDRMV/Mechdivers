@@ -35,6 +35,15 @@ URBMD0106 = Class(CStructureUnit) {
 	OnStopBeingBuilt = function(self,builder,layer)
         CStructureUnit.OnStopBeingBuilt(self,builder,layer)
 		if self:GetAIBrain().BrainType == 'Human' then
+		self.Kipp = CreateRotator(self, 'AttachPoint', 'x', HAENGT, 40)
+        self.Sitz = CreateSlider(self, 'AttachPoint', 0, 0, 0, 1.2)
+        self.Trash:Add(self.Kipp)
+        self.Trash:Add(self.Sitz)
+        self.SitzDreh = CreateRotator(self, 'AttachPoint', 'y', 0, 300)
+        self.Trash:Add(self.SitzDreh)
+        self.Weg = {}                  -- abgestiegene: nicht von selbst wieder einsteigen
+        self:Besetzt(false)
+        self.Trash:Add(ForkThread(self.Wachen, self))
 		self.load = false
 		self:RemoveCommandCap('RULEUCC_Transport')
 		self:SetWeaponEnabledByLabel('MainGun', false)
@@ -45,7 +54,9 @@ URBMD0106 = Class(CStructureUnit) {
             self.AnimationManipulator = CreateAnimator(self)
             self.Trash:Add(self.AnimationManipulator)
         end
-        self.AnimationManipulator:PlayAnim(self:GetBlueprint().Display.Animation, false):SetRate(0)	
+        self.AnimationManipulator:PlayAnim(self:GetBlueprint().Display.Animation, false):SetRate(1)	
+		else
+		ForkThread(function()
 		self.Kipp = CreateRotator(self, 'AttachPoint', 'x', HAENGT, 40)
         self.Sitz = CreateSlider(self, 'AttachPoint', 0, 0, 0, 1.2)
         self.Trash:Add(self.Kipp)
@@ -55,14 +66,18 @@ URBMD0106 = Class(CStructureUnit) {
         self.Weg = {}                  -- abgestiegene: nicht von selbst wieder einsteigen
         self:Besetzt(false)
         self.Trash:Add(ForkThread(self.Wachen, self))
-		else
+		SetIgnoreArmyUnitCap(self:GetArmy(), true)
+		local position = self:GetPosition('AttachPoint')
+		self.unit = CreateUnitHPR('CSKMDCL0100', self:GetArmy(), position[1], position[2], position[3], 0, 0, 0)
+		SetIgnoreArmyUnitCap(self:GetArmy(), false)
 		if not self.AnimationManipulator then
             self.AnimationManipulator = CreateAnimator(self)
             self.Trash:Add(self.AnimationManipulator)
         end
         self.AnimationManipulator:PlayAnim(self:GetBlueprint().Display.Animation, false):SetRate(1)	
 		self.load = true
-		self:ShowBone('Bot', true)
+		self:Aufsteigen(self.unit)
+		end)
 		end
     end,
 	
@@ -206,26 +221,25 @@ URBMD0106 = Class(CStructureUnit) {
 			v:RemoveCommandCap('RULEUCC_Attack')
 			v:RemoveCommandCap('RULEUCC_RetaliateToggle')
 			v:RemoveCommandCap('RULEUCC_Stop')
+			v.AnimationManipulator2 = CreateAnimator(v)
+            v.Trash:Add(v.AnimationManipulator2)
+			v.AnimationManipulator2:PlayAnim('/Mods/Mechdivers/units/Cybran/Structures/URBMD0106/Bot.sca', false):SetRate(1)
 			v:SetCollisionShape('None')
-			v:HideBone(0,true)
 			v:HideRifle()
-			self:ShowBone('Bot',true)
             if not v:IsDead() then self:Besetzt(true) end
         end
         self.Wechselt = nil
-		self.AnimationManipulator:SetRate(1)
 		self:AddCommandCap('RULEUCC_Attack')
 		self:AddCommandCap('RULEUCC_RetaliateToggle')
 		self:AddCommandCap('RULEUCC_Stop')
+		self.AnimationManipulator:SetRate(-1)	
     end,
 
     Absteigen = function(self)
 		self:RemoveCommandCap('RULEUCC_Attack')
 		self:RemoveCommandCap('RULEUCC_RetaliateToggle')
 		self:RemoveCommandCap('RULEUCC_Stop')
-		self:HideBone('Bot',true)
-		self:ShowBone('Barrel',true)
-		self.AnimationManipulator:SetRate(-1)
+		self.AnimationManipulator:SetRate(1)	
         local v = self.Schuetze
         if not v or self.Wechselt then return end
         self.Wechselt = true
@@ -254,9 +268,8 @@ URBMD0106 = Class(CStructureUnit) {
 			v:AddCommandCap('RULEUCC_Attack')
 			v:AddCommandCap('RULEUCC_RetaliateToggle')
 			v:AddCommandCap('RULEUCC_Stop')
+			v.AnimationManipulator2:Destroy()
 			v:SetCollisionShape('Box', 0, 0,0, 0.2, 0.6, 0.2)
-			v:ShowBone(0,true)
-			v:HideBone('B01',true)
 			v:ShowRifle()
         end
         self.Schuetze = nil
@@ -337,6 +350,23 @@ URBMD0106 = Class(CStructureUnit) {
 		
         self:PlayUnitSound('Destroyed')
         self:Destroy()
+    end,
+	
+		OnReclaimed = function(self, reclaimer)
+			local v = self.Schuetze
+        if v and not v:IsDead() then
+	v:DetachFrom(true)
+			v:SetDoNotTarget(false)
+			v:SetUnSelectable(false)
+			v.CanTakeDamage = true
+			v.CanBeKilled = true
+			v.AnimationManipulator2:Destroy()
+			v:AddCommandCap('RULEUCC_Attack')
+			v:AddCommandCap('RULEUCC_RetaliateToggle')
+			v:AddCommandCap('RULEUCC_Stop')
+			v:SetCollisionShape('Box', 0, 0,0, 0.2, 0.6, 0.2)
+			v:ShowRifle()
+        end
     end,
 }
 

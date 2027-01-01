@@ -951,7 +951,25 @@ UEBMD0109 = Class(TStructureUnit) {
         self:Destroy()
     end,
 
-
+	OnReclaimed = function(self, reclaimer)
+		if self.ClapDummy then
+		self.ClapDummy:Destroy()
+		end
+	
+			local v = self.Schuetze
+        if v and not v:IsDead() then
+	v:DetachFrom(true)
+			v:SetDoNotTarget(false)
+			v:SetUnSelectable(false)
+			v.CanTakeDamage = true
+			v.CanBeKilled = true
+			v.AnimationManipulator:Destroy()
+			v:AddCommandCap('RULEUCC_Attack')
+			v:AddCommandCap('RULEUCC_RetaliateToggle')
+			v:AddCommandCap('RULEUCC_Stop')
+			v:SetCollisionShape('Box', 0, 0,0, 0.2, 0.6, 0.2)
+        end
+    end,
 	
 }
 

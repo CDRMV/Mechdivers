@@ -114,10 +114,6 @@ UnitBlueprint {
 			    bitmapId = 'Deploy',
 				helpText = 'Man/Unman the Turret',
             },
-			RULEUTC_IntelToggle = {
-                bitmapId = 'Vision',
-				helpText = 'Show/Hide Ferry Beacon',
-            },
         },
         FactionName = 'UEF',
         Icon = 'land',
@@ -127,6 +123,7 @@ UnitBlueprint {
 		ToggleCaps = {
             RULEUTC_WeaponToggle = true,
 			RULEUTC_SpecialToggle = true,
+			RULEUTC_ProductionToggle = true,
         },
     },
     Intel = {

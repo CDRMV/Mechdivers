@@ -39,6 +39,7 @@ CSKMDTL0300 = Class(TLandUnit) {
 
 	OnStopBeingBuilt = function(self,builder,layer)
 		TLandUnit.OnStopBeingBuilt(self,builder,layer)
+		ForkThread(function()
 		self:RemoveCommandCap('RULEUCC_Transport')
 		if not self.AnimationManipulator then
             self.AnimationManipulator = CreateAnimator(self)
@@ -60,21 +61,6 @@ CSKMDTL0300 = Class(TLandUnit) {
 		if self:GetAIBrain().BrainType == 'Human' then
 			self.AnimationManipulator2:SetRate(-1)
 			self.AnimationManipulator3:SetRate(-1)
-			BotMesh = '/mods/Mechdivers/Decorations/T1Bot_mesh'
-			self.Bot = import('/lua/sim/Entity.lua').Entity()
-			self.Bot:AttachBoneTo( -1, self, 'L_MG_Attachpoint' )
-			self.Bot:SetMesh(BotMesh)
-			self.Bot:SetDrawScale(0.0625)
-			self.Bot:SetVizToAllies('Never')
-			self.Bot:SetVizToNeutrals('Never')
-			self.Bot:SetVizToEnemies('Never')
-			self.Bot2 = import('/lua/sim/Entity.lua').Entity()
-			self.Bot2:AttachBoneTo( -1, self, 'R_MG_Attachpoint' )
-			self.Bot2:SetMesh(BotMesh)
-			self.Bot2:SetDrawScale(0.0625)
-			self.Bot2:SetVizToAllies('Never')
-			self.Bot2:SetVizToNeutrals('Never')
-			self.Bot2:SetVizToEnemies('Never')
 			self:SetWeaponEnabledByLabel('LMG', false)
 			self:SetWeaponEnabledByLabel('RMG', false)
 			ForkThread(function()
@@ -93,25 +79,15 @@ CSKMDTL0300 = Class(TLandUnit) {
 			end
 			end
 			if units[1] and units[2] then
+			units[1]:ShowBone(0,true)
+			units[2]:ShowBone(0,true)
 			self.AnimationManipulator2:SetRate(1)
 			WaitFor(self.AnimationManipulator2)
 			self.AnimationManipulator3:SetRate(1)
 			WaitFor(self.AnimationManipulator3)
-			self.Bot:SetVizToAllies('Intel')
-			self.Bot:SetVizToNeutrals('Intel')
-			self.Bot:SetVizToEnemies('Intel')
-			self.Bot2:SetVizToAllies('Intel')
-			self.Bot2:SetVizToNeutrals('Intel')
-			self.Bot2:SetVizToEnemies('Intel')
 			self:SetWeaponEnabledByLabel('LMG', true)
 			self:SetWeaponEnabledByLabel('RMG', true)
 			elseif units[1] == nil and units[2] == nil then
-			self.Bot:SetVizToAllies('Never')
-			self.Bot:SetVizToNeutrals('Never')
-			self.Bot:SetVizToEnemies('Never')
-			self.Bot2:SetVizToAllies('Never')
-			self.Bot2:SetVizToNeutrals('Never')
-			self.Bot2:SetVizToEnemies('Never')
 			self.AnimationManipulator2:SetRate(-1)
 			WaitFor(self.AnimationManipulator2)
 			self.AnimationManipulator3:SetRate(-1)
@@ -119,29 +95,19 @@ CSKMDTL0300 = Class(TLandUnit) {
 			self:SetWeaponEnabledByLabel('LMG', false)
 			self:SetWeaponEnabledByLabel('RMG', false)
 			elseif units[1] and units[2] == nil then
-			self.Bot2:SetVizToAllies('Never')
-			self.Bot2:SetVizToNeutrals('Never')
-			self.Bot2:SetVizToEnemies('Never')
+			units[1]:ShowBone(0,true)
 			self.AnimationManipulator2:SetRate(1)
 			self.AnimationManipulator3:SetRate(-1)
 			WaitFor(self.AnimationManipulator2)
 			WaitFor(self.AnimationManipulator3)
-			self.Bot:SetVizToAllies('Intel')
-			self.Bot:SetVizToNeutrals('Intel')
-			self.Bot:SetVizToEnemies('Intel')
 			self:SetWeaponEnabledByLabel('LMG', true)
 			self:SetWeaponEnabledByLabel('RMG', false)
 			elseif units[1] == nil and units[2] then
-			self.Bot:SetVizToAllies('Never')
-			self.Bot:SetVizToNeutrals('Never')
-			self.Bot:SetVizToEnemies('Never')
+			units[2]:ShowBone(0,true)
 			self.AnimationManipulator2:SetRate(-1)
 			self.AnimationManipulator3:SetRate(1)
 			WaitFor(self.AnimationManipulator2)
 			WaitFor(self.AnimationManipulator3)
-			self.Bot2:SetVizToAllies('Intel')
-			self.Bot2:SetVizToNeutrals('Intel')
-			self.Bot2:SetVizToEnemies('Intel')
 			self:SetWeaponEnabledByLabel('LMG', false)
 			self:SetWeaponEnabledByLabel('RMG', true)
 			end
@@ -152,25 +118,19 @@ CSKMDTL0300 = Class(TLandUnit) {
 			end
 			end)
 		elseif self:GetAIBrain().BrainType == 'AI' then
+			SetIgnoreArmyUnitCap(self:GetArmy(), true)
+			local position = self:GetPosition()
+			self.unit = CreateUnitHPR('UEL0106', self:GetArmy(), position[1], position[2], position[3], 0, 0, 0)
+			self.unit2 = CreateUnitHPR('UEL0106', self:GetArmy(), position[1], position[2], position[3], 0, 0, 0)
+			SetIgnoreArmyUnitCap(self:GetArmy(), false)
 			self.AnimationManipulator2:SetRate(1)
 			self.AnimationManipulator3:SetRate(1)
-			BotMesh = '/mods/Mechdivers/Decorations/T1Bot_mesh'
-			self.Bot = import('/lua/sim/Entity.lua').Entity()
-			self.Bot:AttachBoneTo( -1, self, 'L_MG_Attachpoint' )
-			self.Bot:SetMesh(BotMesh)
-			self.Bot:SetDrawScale(0.0625)
-			self.Bot:SetVizToAllies('Intel')
-			self.Bot:SetVizToNeutrals('Intel')
-			self.Bot:SetVizToEnemies('Intel')
-			self.Bot2 = import('/lua/sim/Entity.lua').Entity()
-			self.Bot2:AttachBoneTo( -1, self, 'R_MG_Attachpoint' )
-			self.Bot2:SetMesh(BotMesh)
-			self.Bot2:SetDrawScale(0.0625)
-			self.Bot2:SetVizToAllies('Intel')
-			self.Bot2:SetVizToNeutrals('Intel')
-			self.Bot2:SetVizToEnemies('Intel')
 			self:SetWeaponEnabledByLabel('LMG', true)
 			self:SetWeaponEnabledByLabel('RMG', true)
+			local platz = self:PlatzFuer()
+			self:BauAufnehmen(self.unit, 1)
+			platz = self:PlatzFuer()
+			self:BauAufnehmen(self.unit2, 2)
         end	
         self.Fracht = {}
         self.Rampen = {}
@@ -179,6 +139,7 @@ CSKMDTL0300 = Class(TLandUnit) {
         self.Kommen = {}
         self.Reihe = {}
 		self.Platz = 0
+		self.build = false
         self.Trash:Add(ForkThread(self.Wachen, self))
         for i = 1, PLAETZE do
             self.Schieber[i] = CreateSlider(self, 'Platz' .. i, 0, 0, 0, FAHRT)
@@ -190,6 +151,7 @@ CSKMDTL0300 = Class(TLandUnit) {
             self.Rampen[i] = CreateRotator(self, r[1], 'x', 0, 110)
             self.Trash:Add(self.Rampen[i])
         end
+		end)
     end,
 		
 		
@@ -201,12 +163,8 @@ CSKMDTL0300 = Class(TLandUnit) {
 			elseif new == 'Seabed' then
 			local units = self:GetCargo()
 			if units[1] and units[2] then
-			self.Bot:SetVizToAllies('Never')
-			self.Bot:SetVizToNeutrals('Never')
-			self.Bot:SetVizToEnemies('Never')
-			self.Bot2:SetVizToAllies('Never')
-			self.Bot2:SetVizToNeutrals('Never')
-			self.Bot2:SetVizToEnemies('Never')
+			units[1]:HideBone(0,true)
+			units[2]:HideBone(0,true)
 			self.AnimationManipulator2:SetRate(-1)
 			WaitFor(self.AnimationManipulator2)
 			self.AnimationManipulator3:SetRate(-1)
@@ -214,12 +172,8 @@ CSKMDTL0300 = Class(TLandUnit) {
 			self:SetWeaponEnabledByLabel('LMG', false)
 			self:SetWeaponEnabledByLabel('RMG', false)
 			elseif units[1] == nil and units[2] == nil then
-			self.Bot:SetVizToAllies('Never')
-			self.Bot:SetVizToNeutrals('Never')
-			self.Bot:SetVizToEnemies('Never')
-			self.Bot2:SetVizToAllies('Never')
-			self.Bot2:SetVizToNeutrals('Never')
-			self.Bot2:SetVizToEnemies('Never')
+			units[1]:HideBone(0,true)
+			units[2]:HideBone(0,true)
 			self.AnimationManipulator2:SetRate(-1)
 			WaitFor(self.AnimationManipulator2)
 			self.AnimationManipulator3:SetRate(-1)
@@ -227,12 +181,8 @@ CSKMDTL0300 = Class(TLandUnit) {
 			self:SetWeaponEnabledByLabel('LMG', false)
 			self:SetWeaponEnabledByLabel('RMG', false)
 			elseif units[1] and units[2] == nil then
-			self.Bot:SetVizToAllies('Never')
-			self.Bot:SetVizToNeutrals('Never')
-			self.Bot:SetVizToEnemies('Never')
-			self.Bot2:SetVizToAllies('Never')
-			self.Bot2:SetVizToNeutrals('Never')
-			self.Bot2:SetVizToEnemies('Never')
+			units[1]:HideBone(0,true)
+			units[2]:HideBone(0,true)
 			self.AnimationManipulator2:SetRate(-1)
 			WaitFor(self.AnimationManipulator2)
 			self.AnimationManipulator3:SetRate(-1)
@@ -240,12 +190,8 @@ CSKMDTL0300 = Class(TLandUnit) {
 			self:SetWeaponEnabledByLabel('LMG', false)
 			self:SetWeaponEnabledByLabel('RMG', false)
 			elseif units[1] == nil and units[2] then
-			self.Bot:SetVizToAllies('Never')
-			self.Bot:SetVizToNeutrals('Never')
-			self.Bot:SetVizToEnemies('Never')
-			self.Bot2:SetVizToAllies('Never')
-			self.Bot2:SetVizToNeutrals('Never')
-			self.Bot2:SetVizToEnemies('Never')
+			units[1]:HideBone(0,true)
+			units[2]:HideBone(0,true)
 			self.AnimationManipulator2:SetRate(-1)
 			WaitFor(self.AnimationManipulator2)
 			self.AnimationManipulator3:SetRate(-1)
@@ -416,6 +362,7 @@ if bit == 7 then self:Entladen() end
     end,
 
     Aufnehmen = function(self, v, platz)
+		self.Platz = platz
         local x, z = PLATZ[platz][1], PLATZ[platz][2]
         self:Schiebe(platz, x, 0.01, FUSS, 100)        -- Knochen an den Fuss der Rampe
         if self:Passt(v) and not self.Entlaedt then
@@ -427,18 +374,50 @@ if bit == 7 then self:Entladen() end
             self:Schiebe(platz, x, DECK, OBEN)         -- Rampe hoch
             self:Schiebe(platz, x, DECK, z)
             self:Lauf(v, false)
+			if platz == 1 then
+			v.AnimationManipulator2 = CreateAnimator(v)
+            v.Trash:Add(v.AnimationManipulator2)
+			v.AnimationManipulator2:PlayAnim('/Mods/Mechdivers/units/UEF/CSKMDTL0205/Bot.sca', false):SetRate(1)
+			end
+			if platz == 2 then
+			v.AnimationManipulator3 = CreateAnimator(v)
+            v.Trash:Add(v.AnimationManipulator3)
+			v.AnimationManipulator3:PlayAnim('/Mods/Mechdivers/units/UEF/CSKMDTL0205/Bot.sca', false):SetRate(1)
+			end
         end
     end,
 	
 	BauAufnehmen = function(self, v, platz)
+		ForkThread(function()
+		if platz > 10 then
+		platz = 1
+		end
+		if platz == 0 then
+		platz = 1
+		end
         local x, z = PLATZ[platz][1], PLATZ[platz][2]
         v.AufDeck = true
         v:AttachBoneTo(-2, self, 'Dreh' .. platz)
         self.Fracht[platz] = v
         self:BauSchiebe(platz, x, DECK, z)
+		self:Schiebe(platz, x, DECK, z)
+		self.build = true
+		self:Lauf(v, false)
+		if platz == 1 then
+			v.AnimationManipulator2 = CreateAnimator(v)
+            v.Trash:Add(v.AnimationManipulator2)
+			v.AnimationManipulator2:PlayAnim('/Mods/Mechdivers/units/UEF/CSKMDTL0205/Bot.sca', false):SetRate(1)
+		end
+		if platz == 2 then
+			v.AnimationManipulator3 = CreateAnimator(v)
+            v.Trash:Add(v.AnimationManipulator3)
+			v.AnimationManipulator3:PlayAnim('/Mods/Mechdivers/units/UEF/CSKMDTL0205/Bot.sca', false):SetRate(1)
+		end
+		end)
     end,
 
     Ausladen = function(self)
+		self.Platz = self.Platz - 1
         IssueClearCommands({ self })
         WaitSeconds(1.5)                                  -- laufende Auffahrt zu Ende kommen lassen
         self:Rampe(true)
@@ -446,14 +425,29 @@ if bit == 7 then self:Entladen() end
         for i = PLAETZE, 1, -1 do
             local v = self.Fracht[i]
             if v and not v:IsDead() then
+			if v.AnimationManipulator2 then
+			v.AnimationManipulator2:Destroy()
+			end
+			if v.AnimationManipulator3 then
+			v.AnimationManipulator3:Destroy()
+			end
 				v:ShowBone(0,true)
                 self:Lauf(v, true)
-                self.Dreher[i]:SetSpeed(300)
-                self.Dreher[i]:SetGoal(180)                           -- erst umdrehen
+				if i == 1 then
+				self.Dreher[i]:SetSpeed(300)
+                self.Dreher[i]:SetGoal(-90)  
+				elseif i == 2 then
+				self.Dreher[i]:SetSpeed(300)
+                self.Dreher[i]:SetGoal(90)  
+				else
+				 self.Dreher[i]:SetSpeed(300)
+                self.Dreher[i]:SetGoal(180)   
+				end		                        
+				-- erst umdrehen
                 WaitFor(self.Dreher[i])
                 self:Schiebe(i, 0, DECK, OBEN)                        -- vorwaerts zur Rampe
                 self:Schiebe(i, 0, 0.01, FUSS)                        -- Rampe runter
-                self:Lauf(v, false)
+                self:Lauf(v, false)				
                 local blick = v:GetOrientation()                      -- schaut nach hinten raus
                 v:DetachFrom(true)
 				local bp = v:GetBlueprint()
@@ -560,6 +554,9 @@ if bit == 7 then self:Entladen() end
             TLandUnit.OnStartBuild(self, unitBuilding, order)
             self.UnitBeingBuilt = unitBuilding
 			self.Platz = self.Platz + 1
+			if self.Platz == 11 then
+			self.Platz = 1
+			end
 			self:BauAufnehmen(self.UnitBeingBuilt, self.Platz)
             ChangeState(self, self.BuildingState)	
         end,
@@ -568,7 +565,6 @@ if bit == 7 then self:Entladen() end
     BuildingState = State {
         Main = function(self)
             local unitBuilding = self.UnitBeingBuilt
-			unitBuilding:HideBone(0,true)
             self:SetBusy(true)
             local bone = self.BuildAttachBone
             self.UnitDoneBeingBuilt = false
@@ -589,7 +585,7 @@ if bit == 7 then self:Entladen() end
 				local units = self:GetCargo()
 				if table.getn(units) >= 10 then
 					self:AddBuildRestriction(categories.BUILDBYAMMC)
-					self.Platz = 0
+					self.Platz = 1
 				end
             else
                 local worldPos = self:CalculateWorldPositionFromRelative({0, 0, -20})
@@ -600,6 +596,29 @@ if bit == 7 then self:Entladen() end
             ChangeState(self, self.IdleState)
         end,
     },
+	
+			OnReclaimed = function(self, reclaimer)
+		 for i = PLAETZE, 1, -1 do
+            local v = self.Fracht[i]
+            if v and not v:IsDead() then
+			v:DetachFrom(true)
+			v:SetDoNotTarget(false)
+			v:SetUnSelectable(false)
+			v.CanTakeDamage = true
+			v.CanBeKilled = true
+			if v.AnimationManipulator2 then
+			v.AnimationManipulator2:Destroy()
+			end
+			if v.AnimationManipulator3 then
+			v.AnimationManipulator3:Destroy()
+			end
+			v:AddCommandCap('RULEUCC_Attack')
+			v:AddCommandCap('RULEUCC_RetaliateToggle')
+			v:AddCommandCap('RULEUCC_Stop')
+			v:SetCollisionShape('Box', 0, 0,0, 0.2, 0.6, 0.2)
+        end
+		end
+    end,
 	
 }
 

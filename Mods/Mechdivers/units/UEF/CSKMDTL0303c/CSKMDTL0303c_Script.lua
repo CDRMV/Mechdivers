@@ -163,7 +163,6 @@ CSKMDTL0303c = Class(TWalkingLandUnit) {
         self.Dreher = {}
         self.Kommen = {}
         self.Reihe = {}
-		if self:GetAIBrain().BrainType == 'Human' then
 		
 		ForkThread(function()
 		while self and not self.Dead do
@@ -277,7 +276,6 @@ CSKMDTL0303c = Class(TWalkingLandUnit) {
 		self:CreateEnhancement('Empty')
 		end
 				]]--
-		else
 		
 		self:RemoveCommandCap('RULEUCC_Transport')
 		if not self.AnimationManipulator then
@@ -318,8 +316,6 @@ CSKMDTL0303c = Class(TWalkingLandUnit) {
 		self:CreateEnhancement('Empty')
 		end
 		]]--
-
-		end
 	
     end,
 	
@@ -1191,17 +1187,22 @@ OnScriptBitSet = function(self, bit)
         self:ForkThread(self.DeathThread, overkillRatio , instigator)
 		end)
     end,
-
-	OnReclaimed = function(self, reclaimer)
-		ForkThread(function()
-        for i = PLAETZE, 1, -1 do
+	
+			OnReclaimed = function(self, reclaimer)
+		 for i = PLAETZE, 1, -1 do
             local v = self.Fracht[i]
             if v and not v:IsDead() then
-                v:AttachBoneTo(-2, self, 'Bot')
-            end
-        end
-				 self.Trash:Add(ForkThread(self.Ausladen, self))
-			WaitSeconds(5)
+	v:DetachFrom(true)
+			v:SetDoNotTarget(false)
+			v:SetUnSelectable(false)
+			v.CanTakeDamage = true
+			v.CanBeKilled = true
+			v:ShowBone(0, true)
+			v:AddCommandCap('RULEUCC_Attack')
+			v:AddCommandCap('RULEUCC_RetaliateToggle')
+			v:AddCommandCap('RULEUCC_Stop')
+			v:SetCollisionShape('Box', 0, 0,0, 0.2, 0.6, 0.2)
+			
 		if self.Turret and not self.Turret.Dead then
 		self.Turret:Destroy()
 		end
@@ -1214,10 +1215,9 @@ OnScriptBitSet = function(self, bit)
 		if self.RArm and not self.RArm.Dead then
 		self.RArm:Destroy()
 		end
-		
-		end)
+        end
+		end
     end,
-	
 	  
 }
 TypeClass = CSKMDTL0303c

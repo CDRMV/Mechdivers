@@ -10,7 +10,7 @@
 
 local CStructureUnit = import('/lua/defaultunits.lua').MobileUnit
 local CDFLaserHeavyWeapon = import('/lua/cybranweapons.lua').CDFLaserHeavyWeapon
-local SCHUETZE_ID = 'cskmdcl0100'      -- Trooper
+local SCHUETZE_ID = 'cskmdcl0100'     -- Trooper
 local REICHWEITE = 6               -- Marines mit Befehl auf den Turm, bis zu dieser Entfernung
 local NAH = 2.5                    -- wartende Marines am Turm (Sammelpunkt) steigen von selbst ein
 local HAENGT = 17                  -- Grad: so haengen die Rohre ohne Schuetzen
@@ -56,14 +56,28 @@ URBMD0105 = Class(CStructureUnit) {
         self:Besetzt(false)
         self.Trash:Add(ForkThread(self.Wachen, self))
 		else
+		ForkThread(function()
+		self.Kipp = CreateRotator(self, 'AttachPoint', 'x', HAENGT, 40)
+        self.Sitz = CreateSlider(self, 'AttachPoint', 0, 0, 0, 1.2)
+        self.Trash:Add(self.Kipp)
+        self.Trash:Add(self.Sitz)
+        self.SitzDreh = CreateRotator(self, 'AttachPoint', 'y', 0, 300)
+        self.Trash:Add(self.SitzDreh)
+        self.Weg = {}                  -- abgestiegene: nicht von selbst wieder einsteigen
+        self:Besetzt(false)
+        self.Trash:Add(ForkThread(self.Wachen, self))
+		SetIgnoreArmyUnitCap(self:GetArmy(), true)
+		local position = self:GetPosition('AttachPoint')
+		self.unit = CreateUnitHPR('CSKMDCL0100', self:GetArmy(), position[1], position[2], position[3], 0, 0, 0)
+		SetIgnoreArmyUnitCap(self:GetArmy(), false)
 		if not self.AnimationManipulator then
             self.AnimationManipulator = CreateAnimator(self)
             self.Trash:Add(self.AnimationManipulator)
         end
         self.AnimationManipulator:PlayAnim(self:GetBlueprint().Display.Animation, false):SetRate(1)	
 		self.load = true
-		self:ShowBone('Bot', true)
-		self:HideBone('B01', true)
+		self:Aufsteigen(self.unit)
+		end)
 		end
     end,
 	
@@ -206,11 +220,11 @@ URBMD0105 = Class(CStructureUnit) {
 			v:RemoveCommandCap('RULEUCC_Attack')
 			v:RemoveCommandCap('RULEUCC_RetaliateToggle')
 			v:RemoveCommandCap('RULEUCC_Stop')
+			v.AnimationManipulator = CreateAnimator(v)
+            v.Trash:Add(v.AnimationManipulator)
+			v.AnimationManipulator:PlayAnim('/Mods/Mechdivers/units/Cybran/Structures/URBMD0105/Bot.sca', false):SetRate(1)
 			v:SetCollisionShape('None')
-			v:HideBone(0,true)
 			v:HideRifle()
-			self:ShowBone('Bot',true)
-			self:HideBone('B01',true)
             if not v:IsDead() then self:Besetzt(true) end
         end
         self.Wechselt = nil
@@ -224,8 +238,6 @@ URBMD0105 = Class(CStructureUnit) {
 		self:RemoveCommandCap('RULEUCC_Attack')
 		self:RemoveCommandCap('RULEUCC_RetaliateToggle')
 		self:RemoveCommandCap('RULEUCC_Stop')
-		self:HideBone('Bot',true)
-		self:ShowBone('Barrel',true)
 		self.AnimationManipulator:SetRate(-1)
         local v = self.Schuetze
         if not v or self.Wechselt then return end
@@ -252,12 +264,11 @@ URBMD0105 = Class(CStructureUnit) {
 			v:SetUnSelectable(false)
 			v.CanTakeDamage = true
 			v.CanBeKilled = true
+			v.AnimationManipulator:Destroy()
 			v:AddCommandCap('RULEUCC_Attack')
 			v:AddCommandCap('RULEUCC_RetaliateToggle')
 			v:AddCommandCap('RULEUCC_Stop')
 			v:SetCollisionShape('Box', 0, 0,0, 0.2, 0.6, 0.2)
-			v:ShowBone(0,true)
-			v:HideBone('B01',true)
 			v:ShowRifle()
         end
         self.Schuetze = nil
@@ -338,6 +349,23 @@ URBMD0105 = Class(CStructureUnit) {
 		
         self:PlayUnitSound('Destroyed')
         self:Destroy()
+    end,
+	
+	OnReclaimed = function(self, reclaimer)
+			local v = self.Schuetze
+        if v and not v:IsDead() then
+	v:DetachFrom(true)
+			v:SetDoNotTarget(false)
+			v:SetUnSelectable(false)
+			v.CanTakeDamage = true
+			v.CanBeKilled = true
+			v.AnimationManipulator:Destroy()
+			v:AddCommandCap('RULEUCC_Attack')
+			v:AddCommandCap('RULEUCC_RetaliateToggle')
+			v:AddCommandCap('RULEUCC_Stop')
+			v:SetCollisionShape('Box', 0, 0,0, 0.2, 0.6, 0.2)
+			v:ShowRifle()
+        end
     end,
 }
 

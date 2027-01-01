@@ -147,10 +147,6 @@ UnitBlueprint {
                 bitmapId = 'Deploy',
 				helpText = 'Load/Unload Mech Marines',
             },
-			RULEUTC_ProductionToggle = {
-			    bitmapId = 'production',
-				helpText = 'Speed Booster',	
-            },
         },
 		ToggleCaps = {
             RULEUTC_SpecialToggle = true,

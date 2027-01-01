@@ -225,7 +225,7 @@ UnitBlueprint {
             TargetRestrictDisallow = 'UNTARGETABLE',
             TrackingRadius = 1.15,
             TurretBoneMuzzle = 'Muzzle01',
-            TurretBonePitch = 'Body',
+            TurretBonePitch = 'Barrel',
             TurretBoneYaw = 'Turret',
             TurretDualManipulators = false,
             TurretPitch = 10,

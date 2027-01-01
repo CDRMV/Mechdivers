@@ -35,6 +35,7 @@ CSKMDTL0204 = Class(TLandUnit) {
 	OnStopBeingBuilt = function(self,builder,layer)
 		TLandUnit.OnStopBeingBuilt(self,builder,layer)
 		self:RemoveCommandCap('RULEUCC_Transport')
+		self.build = false
 		if not self.AnimationManipulator2 then
             self.AnimationManipulator2 = CreateAnimator(self)
             self.Trash:Add(self.AnimationManipulator2)
@@ -232,6 +233,7 @@ if bit == 7 then self:Entladen() end
     end,
 
     Aufnehmen = function(self, v, platz)
+		self.Platz = platz
         local x, z = PLATZ[platz][1], PLATZ[platz][2]
         self:Schiebe(platz, x, 0.01, FUSS, 100)        -- Knochen an den Fuss der Rampe
         if self:Passt(v) and not self.Entlaedt then
@@ -247,14 +249,26 @@ if bit == 7 then self:Entladen() end
     end,
 	
 	BauAufnehmen = function(self, v, platz)
+		ForkThread(function()
+		if platz > 10 then
+		platz = 1
+		end
+		if platz == 0 then
+		platz = 1
+		end
         local x, z = PLATZ[platz][1], PLATZ[platz][2]
         v.AufDeck = true
         v:AttachBoneTo(-2, self, 'Dreh' .. platz)
         self.Fracht[platz] = v
         self:BauSchiebe(platz, x, DECK, z)
+		self:Schiebe(platz, x, DECK, z)
+		self.build = true
+		self:Lauf(v, false)
+		end)
     end,
 
     Ausladen = function(self)
+		self.Platz = self.Platz - 1
         IssueClearCommands({ self })
         WaitSeconds(1.5)                                  -- laufende Auffahrt zu Ende kommen lassen
         self:Rampe(true)
@@ -365,7 +379,11 @@ if bit == 7 then self:Entladen() end
         OnStartBuild = function(self, unitBuilding, order)
             TLandUnit.OnStartBuild(self, unitBuilding, order)
             self.UnitBeingBuilt = unitBuilding
+			unitBuilding:HideBone(0,true)
 			self.Platz = self.Platz + 1
+			if self.Platz == 11 then
+			self.Platz = 1
+			end
 			self:BauAufnehmen(self.UnitBeingBuilt, self.Platz)
             ChangeState(self, self.BuildingState)	
         end,
@@ -395,7 +413,7 @@ if bit == 7 then self:Entladen() end
 				local units = self:GetCargo()
 				if table.getn(units) >= 6 then
 					self:AddBuildRestriction(categories.BUILDBYAMMC)
-					self.Platz = 0
+					self.Platz = 1
 				end
             else
                 local worldPos = self:CalculateWorldPositionFromRelative({0, 0, -20})

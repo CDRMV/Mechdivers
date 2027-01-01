@@ -153,20 +153,13 @@ UnitBlueprint {
         },
         FactionName = 'Cybran',
         Icon = 'land',
-        OrderOverrides = {
+		OrderOverrides = {
 			RULEUTC_SpecialToggle = {
 			    bitmapId = 'Deploy',
-				helpText = 'Load/Unload Pilot',
-            },
-			RULEUTC_ShieldToggle = {
-                bitmapId = 'production',
-				helpText = 'Fold/Unfold',
-            },
-			RULEUTC_IntelToggle = {
-                bitmapId = 'Vision',
-				helpText = 'Show/Hide Ferry Beacon',
+				helpText = 'Man/Unman the Bot',
             },
         },
+		ToggleCaps = { RULEUTC_SpecialToggle = true},
         TechLevel = 'RULEUTL_Advanced',
         UnitName = 'Hunter II',
         UnitWeight = 1,

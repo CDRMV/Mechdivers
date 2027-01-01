@@ -48,7 +48,6 @@ CSKMDTL0205 = Class(TLandUnit) {
 		local position = self:GetPosition()
 		self.unit = CreateUnitHPR('UEL0106', self:GetArmy(), position[1], position[2], position[3], 0, 0, 0)
 		SetIgnoreArmyUnitCap(self:GetArmy(), false)
-		self:AddToggleCap('RULEUTC_ProductionToggle')
 		self:RemoveCommandCap('RULEUCC_Transport')
 		self.load = true
 		self.Trash:Add(ForkThread(self.Wachen, self))
@@ -239,9 +238,9 @@ if bit == 7 then self:Entladen() end
 			v:RemoveCommandCap('RULEUCC_RetaliateToggle')
 			v:RemoveCommandCap('RULEUCC_Stop')
 			v:SetCollisionShape('Box', 0, 0,0, 0.6, 0.6, 0.6)
-            v.AnimationManipulator = CreateAnimator(v)
-            v.Trash:Add(v.AnimationManipulator)
-		v.AnimationManipulator:PlayAnim('/Mods/Mechdivers/units/UEF/CSKMDTL0205/Bot.sca', false):SetRate(1)
+            v.AnimationManipulator2 = CreateAnimator(v)
+            v.Trash:Add(v.AnimationManipulator2)
+		v.AnimationManipulator2:PlayAnim('/Mods/Mechdivers/units/UEF/CSKMDTL0205/Bot.sca', false):SetRate(1)
         end
 		self.AnimationManipulator:SetRate(-1)
 		self:AddCommandCap('RULEUCC_Attack')
@@ -264,7 +263,7 @@ if bit == 7 then self:Entladen() end
             local v = self.Fracht[i]
             if v and not v:IsDead() then
 				v:ShowBone(0,true)
-				v.AnimationManipulator:Destroy()
+				v.AnimationManipulator2:Destroy()
                 self:Lauf(v, true)
                 self.Dreher[i]:SetSpeed(300)
                 self.Dreher[i]:SetGoal(180)                           -- erst umdrehen
@@ -303,7 +302,23 @@ if bit == 7 then self:Entladen() end
         self.Entlaedt = nil
     end,
 
-	
+		OnReclaimed = function(self, reclaimer)
+		 for i = PLAETZE, 1, -1 do
+            local v = self.Fracht[i]
+            if v and not v:IsDead() then
+	v:DetachFrom(true)
+			v:SetDoNotTarget(false)
+			v:SetUnSelectable(false)
+			v.CanTakeDamage = true
+			v.CanBeKilled = true
+			v.AnimationManipulator2:Destroy()
+			v:AddCommandCap('RULEUCC_Attack')
+			v:AddCommandCap('RULEUCC_RetaliateToggle')
+			v:AddCommandCap('RULEUCC_Stop')
+			v:SetCollisionShape('Box', 0, 0,0, 0.2, 0.6, 0.2)
+        end
+		end
+    end,
 	
 }
 
